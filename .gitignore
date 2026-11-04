@@ -1,0 +1,65 @@
+# Ignore everything by default, then whitelist LaTeX sources and PDFs
+*
+!*/
+!.gitignore
+!.gitattributes
+!README.md
+
+# LaTeX sources
+!*.tex
+!*.sty
+!*.cls
+!*.bst
+!*.bib
+!*.latexmkrc
+!latexmkrc
+
+# Compiled output
+!*.pdf
+
+# Figures used by LaTeX documents
+!*.png
+!*.jpg
+!*.jpeg
+!*.eps
+!*.svg
+!*.tikz
+
+# LaTeX build artifacts (re-ignored in case they match a rule above)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex
+*.toc
+*.lof
+*.lot
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.xdv
+*.dvi
+*.fmt
+*.thm
+*.figlist
+*.makefile
+*.figlist
+*-blx.bib
+*.auxlock
+_minted*/
+*.pyg
