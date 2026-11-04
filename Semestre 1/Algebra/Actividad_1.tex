@@ -1,5 +1,6 @@
 \documentclass{article}
 \usepackage[utf8]{inputenc}
+\usepackage{libertine}
 \usepackage[spanish]{babel}
 \usepackage{amsmath, amssymb}
 \usepackage[margin=2.5cm]{geometry}
@@ -9,7 +10,7 @@
 % sarrus = largo y posicion
 %   largo:    positivo = línea más corta, negativo = más larga
 %   posicion: positivo = mueve la línea hacia abajo, negativo = hacia arriba
-\tikzset{sarrus/.style args={#1 y #2}{shorten <= #1 + #2, shorten >= #1 - #2}}
+\tikzset{sarrus/.style args={#1 y #2}{shorten <= #1 + #2, shorten >= #1-#2}}
 \usepackage{parskip}     % separa párrafos sin sangría
 \title{Actividad 1: Actividades de repaso de secundaria}
 \author{Daniel Steven Montoya Rojas}
@@ -36,12 +37,12 @@
 \textbf{Solución:}
 Para saber si es invertible, hay una propiedad de los \emph{determinantes} que indica que:
 
-Una matriz A tiene inversa si su determinante cumple que $\det(A) \neq 0$. De lo contrario, se dice que la matriz inversa de A, denominada $A^{-1}$ no existe.
+Una matriz A tiene inversa si su determinante cumple que $\det(A) \neq 0$ (matriz regular). De lo contrario, se dice que la matriz inversa de A, denominada $A^{-1}$ no existe. Es decir, no es una matriz regular.
 
 Se pueden reducir muchos pasos calculando el determinante primero. Para la matriz \emph{R} el determinante está dado por:
 
 \begin{enumerate}
-    \item Al ser una matriz 3x3 se puede usar la \emph{regla de Sarrus} de la siguente forma:
+    \item Al ser una matriz 3$\times$3 se puede usar la \emph{regla de Sarrus} de la siguente forma, teniendo en cuenta que las diagonales van de izquierda a derecha, rojas para las descendentes y azules para las ascendentes:
     % ENTER THE SARRUS THINGY HERE
     \[
     \det(R) =
@@ -70,7 +71,108 @@ Se pueden reducir muchos pasos calculando el determinante primero. Para la matri
       ;
     \end{tikzpicture}
     \]
-    \item b
+
+    \item Una vez trazadas las diagonales con el método de Sarrus, se suman los productos de las diagonales descendentes (rojas) y a ese total se le resta la suma de los productos de las diagonales ascendentes (azules):
+    
+    Suma de diagonales descendentes = $\alpha*1*\alpha + (\alpha-2)*3*(2+\alpha) + (\alpha-6)*1*\alpha = 5\alpha^{2}-6\alpha-12$
+
+    Suma de diagonales ascendentes = $(2+\alpha)*1*(\alpha-6) + \alpha*3*\alpha + \alpha*1*(a-2) = 5\alpha^{2}-6\alpha-12$
+
+   \item Una vez obtenidas ambas sumas, se debe restar el resultado de la suma de la diagonales descendentes con las de las ascendentes, lo que nos da cero: 
+   
+   $5\alpha^{2}-6\alpha-12$-$(5\alpha^{2}-6\alpha-12)$ = 0
+
+   Es decir, el $\det(R)=0$, lo cual según las propiedades de los determinantes significa que no la matriz no es regular, es decir, no es invertible.
+
+\end{enumerate}
+\clearpage
+\section{Ejercicio 4}
+\textit{Analiza el sistema de ecuaciones lineales que se indica a continuación según los valores de los parámetros a y b (ambos pertenecientes a $\mathbb{R}$)}
+
+\[
+\begin{cases}
+x + 2y - z = 3 \\
+2x + ay + 3z = b \\
+x + y + (a-1)z = 1
+\end{cases}
+\]
+
+\begin{enumerate}
+  \item Para analizar el sistema, se usa una matriz aumentada, quedando de la siguiente forma:
+  
+  \[
+  \left(
+    \begin{array}{rrr|r}
+      1 & 2 & -1  & 3 \\
+      2 & a & 3   & b \\
+      1 & 1 & a-1 & 1
+    \end{array}
+    \right)
+  \]
+
+  \item De dicha matriz aumentada se puede hallar el determinantes de la matriz 3$\times$3 de coeficientes (sin tener en cuenta el vector solución $(\begin{matrix}
+    3 & b & 1
+  \end{matrix})$)
+
+  Para esto se usa la regla de Sarrus igual que en el ejercicio 3, obteniendo así:
+
+    \[
+    \begin{tikzpicture}[baseline = (m-2-2.base)]
+      \matrix (m) [matrix of math nodes,
+                   row sep = .5em, column sep = .5em,
+                   nodes = {anchor = base east, minimum width = 4.2em}] {
+        1  & 2 & -1 & 1 & 2 \\
+        2  & a & 3 & 2 & a \\
+        1  & 1 & a-1 & 1  & 1     \\
+      };
+      \draw
+        (m-1-1.north west) -- ++(0em,-5em)
+        (m-1-4.north west) -- ++(0em,-5em)
+        (m-1-5.north east) -- ++(0em,-5em)
+      ;
+      \draw [color = red, sarrus = 0em y 0em]
+        (m-1-1.center) -- (m-3-3.center)
+        (m-1-2.center) -- (m-3-4.center)
+        (m-1-3.center) -- (m-3-5.center)
+      ;
+      \draw [color = blue, sarrus = 0em y 0em]
+        (m-1-3.center) -- (m-3-1.center)
+        (m-1-4.center) -- (m-3-2.center)
+        (m-1-5.center) -- (m-3-3.center)
+      ;
+    \end{tikzpicture}
+    \]
+
+  Yendo de izquierda a derecha se obtiene la suma de los productos de las diagonales descendentes (rojas), y a dicho resultado se le resta la suma de los productos de las diagonales ascendentes (azules) y obtenemos:
+
+  Suma de las diagonales descendentes = $1*a*a-1 + 2*3*1 + (-1)*2*1 = a^2-a+4$
+
+  Suma de las diagonales ascendentes = $1*a*(-1)+1*3*1+(a-1)*2*2 = 3a-1$
+
+  Lo que nos da:
+
+  $a^2-a+4-(3a-1) = a^2-4a+5$ 
+
+  \item Recordemos que la regla de Sarrus se aplica para hallar el determinante, por lo que se iguala a cero para poder comprobar si hay alguna propiedad que se aplica en caso de que su determinante sea cero:
+  
+  $a^2-4a+5=0$
+
+  Se puede usar la fórmula cuadrática para hallar los valores de \emph{a} que hagan cero la ecuación:
+
+  \[
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\]
+
+Una propiedad útil aquí es revisar el discriminante, es decir ${b^2 - 4ac} \geq 0$. Se reemplazan con los coeficientes de la expresión que obtuvimos:
+
+${-4^2-4(1)(5)} = 16 - 20 = -4$
+
+El discriminante dentro de la fórmula cuadrática está dentro de una raíz cuadrada, por lo que no está definido para valores negativos como el $-4$. Puede decirse entonces que no existen valores en los números reales $\mathbb{R}$ que hagan que el determinante sea igual a cero.
+
+\item De lo anterior, si no existen valores en el conjunto de los números reales que hagan cero al determinante, se puede deducir algo interesante del \emph{rango} de la matriz. Si el determinante de una matriz A de tamaño 3$\times$3 es distinto de cero, se puede decir que el $\text{rg}(A) \leq 3$. Como la matriz inicial era una matriz ampliada, el rango también se aplica a ella.
+
+\item Dado que el rango de nuestra matriz ampliada es $3$, que equivale al número de incógnitas del sistema de ecuaciones inicial, se puede decir que es un sistema \emph{compatible} pues tiene solución. Además, al no haber variables libres, se puede concluir que es entonces \emph{compatible determinado}, por lo que tendrá una única solución
+
 \end{enumerate}
 
 \end{document}
