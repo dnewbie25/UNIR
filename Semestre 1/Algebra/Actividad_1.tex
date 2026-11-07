@@ -18,6 +18,242 @@
 \begin{document} % BEGIN DOCUMENT
 \maketitle
 
+\section{Ejercicio 1}
+  \textit{Hallar la ecuación de la circunferencia} $x^2+y^2+ax+by+c=0$ \textit{y que pasa por los puntos:} $(-2,1), (5,0)$ y $(4,1)$
+\textbf{Solución:}
+
+\begin{enumerate}
+  \item Para poder hallar la ecuación, debe tenerse en cuenta la forma canónica u ordinaria de la ecuación de una circunferencia:
+  \[
+    (x-h)^2+(y-k)^2=r^2
+  \]
+  Donde el punto $(h, k)$ representa el centro de la circunferencia y $r$ el radio.
+  \item Una vez mencionado lo anterior, dado que los 3 puntos pertenecen a la misma circunferencia, se puede crear un sistema de ecuaciones lineales si se reemplazan $x$ y $y$ con sus correspondientes coordenadas:
+  
+  \[
+  \begin{cases}
+    (-2)^2+(1)^2+a(-2)+b(1)+c=0 \\
+    (5)^2+(0)^2+a(5)+b(0)+c=0 \\
+    (4)^2+(1)^2+a(4)+b(1)+c=0
+  \end{cases}
+  \]
+
+  Esto nos da las siguientes ecuaciones para trabajar:
+
+  \[
+\begin{cases}
+-2a+b+c=-5\\
+5a+c=-25\\
+4a+b+c=-17
+\end{cases}
+\]
+
+\item Se puede crear una matriz escalonada para resolver dicho sistema de ecuaciones, de modo que tenemos: 
+
+\[
+\begin{pmatrix}
+  -2&1&1&-5\\
+  5&0&1&-25\\
+  4&1&1&-17
+\end{pmatrix}
+\]
+
+Al hacer operaciones elementales se puede llevar dicha matriz a su forma escalonada reducida:
+
+\[
+\begin{pmatrix}
+  1&0&0&-2\\
+  0&1&0&6\\
+  0&0&1&-15
+\end{pmatrix}
+\]
+
+Esto nos da que $a=-2$, $b=6$ y $c=-15$.
+
+\item Una vez obtenidos dichos valores, es posible reemplazarlos en la ecuación canónica mencionada en el primer paso. Al expandir dicha ecuación tenemos:
+
+\[
+  x^2-2xh+h^2+y^2-2yk+k^2-r^2=0
+\]
+
+Se puede hacer una comparación con la ecuación de la circunferencia del enunciado del ejercicio y al reorganizarla nos queda:
+
+\[
+  x^2+y^2-2xh-2yk+h^2+k^2-r^2=0
+\]
+
+Es decir:
+
+$a=-2h$, por tanto $h=-\frac{a}{2}$
+
+$b=-2k$, por tanto $k=-\frac{b}{2}$
+
+$c=h^2+k^2-r^2$, por tanto si se despeja $r$ y se reemplaza $h$ y $k$ por $a$ y $b$ respectivamente, tenemos que: 
+
+$r=\pm \frac{1}{2}\sqrt{a^2+b^2-4c}$
+
+\item Conociendo ahora los valores de $a$,$b$ y $c$ podemos obtener el resto de las ecuaciones anteriores al reemplazar y nos queda que:
+
+$h=1$
+
+$k=-3$
+
+$r=5$
+
+Es decir, el centro de la circunferencia está en el punto $(1,-3)$ y esta tiene un radio de $5$ unidades, y todos los puntos mencionados $(-2,1), (5,0)$,$(4,1)$ pertenecen a dicha circunferencia.
+
+De manera gráfica, la circunferencia se vería así:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+
+    % Cuadrícula
+    \draw[step=1, gray!25, very thin]
+        (-5,-9) grid (8,4);
+
+    % Ejes cartesianos
+    \draw[->, thick] (-5,0) -- (8.3,0)
+        node[right] {$x$};
+    \draw[->, thick] (0,-9) -- (0,4.3)
+        node[above] {$y$};
+
+    % Circunferencia de centro (1,-3) y radio 5
+    \draw[blue, very thick] (1,-3) circle (5);
+
+    % Centro
+    \filldraw[red] (1,-3) circle (3pt);
+    \node[below right, red] at (1,-3)
+        {$C=(1,-3)$};
+
+    % Punto A = (-2,1)
+    \filldraw[green!60!black] (-2,1) circle (3pt);
+    \node[above left] at (-2,1)
+        {$A=(-2,1)$};
+
+    % Punto B = (5,0)
+    \filldraw[green!60!black] (5,0) circle (3pt);
+    \node[below right] at (5,0)
+        {$B=(5,0)$};
+
+    % Punto D = (4,1)
+    \filldraw[green!60!black] (4,1) circle (3pt);
+    \node[above right] at (4,1)
+        {$D=(4,1)$};
+
+    % Radio desde el centro hasta el punto D
+    \draw[orange, thick, dashed]
+        (1,-3) -- (4,1)
+        node[midway, right] {$r=5$};
+
+    % Título de la gráfica
+    \node[above] at (3,3)
+        {$(x-1)^2+(y+3)^2=25$};
+
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+\clearpage
+
+\section{Ejercicio 2}
+
+  \textit{Una rotación en $\mathbb{R}^3$ de $45$ respecto al eje vertifcal se puede expresar de la siguiente manera matricial}
+
+  \[
+    R=\begin{pmatrix}
+      \frac{\sqrt{2}}{2}&-\frac{\sqrt{2}}{2}&0\\
+
+      \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+
+      0&0&1
+    \end{pmatrix}
+  \]
+
+  \textit{¿Cuál es su significado geométrico en $R^-1$?}
+
+  \textit{¿Qué valor se obtiene si se aplica la rotación a $x=(-1, 2, 1)^T$?}
+
+   \textit{¿Cuál era el valor de partida si después de aplicar una vez la rotación hemos obtenido $y=(1,1,-2)^T$?}
+
+\textbf{Solución:}
+\begin{enumerate}
+  \item La matriz inversa puede hallarse de la siguiente manera:
+  \[
+    R^-1=\frac{(R^*)^T}{\det(R)}
+  \]
+
+  Donde:
+    
+  $R^*$ es la matriz adjunta de $R$.
+
+  $(R^*)^T$ es la matriz transpuesta de $R^*$.
+
+  $\det(R)$ es el determinante de $R$.
+
+  \item Empezamos por hallar el determinante usando la regla de \emph{Sarrus}.
+  
+      \[
+    \det(R) =
+    \begin{tikzpicture}[baseline = (m-2-2.base)]
+      \matrix (m) [matrix of math nodes,
+                   row sep = 1em, column sep = 1em,
+                   nodes = {anchor = base east, minimum width = 4.2em}] {
+        \frac{\sqrt{2}}{2}& -\frac{\sqrt{2}}{2} & 0 & \frac{\sqrt{2}}{2}   & -\frac{\sqrt{2}}{2} \\
+        \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}   & 0 & \frac{\sqrt{2}}{2}   & \frac{\sqrt{2}}{2}          \\
+        0& 0     & 1     & 0  & 0     \\
+      };
+      \draw
+        (m-1-1.north west) -- ++(0em,-7em)
+        (m-1-4.north west) -- ++(0em,-7em)
+        (m-1-5.north east) -- ++(0em,-7em)
+      ;
+      \draw [color = red, sarrus = 0em y 0em]
+        (m-1-1.center) -- (m-3-3.center)
+        (m-1-2.center) -- (m-3-4.center)
+        (m-1-3.center) -- (m-3-5.center)
+      ;
+      \draw [color = blue, sarrus = 0em y 0em]
+        (m-1-3.center) -- (m-3-1.center)
+        (m-1-4.center) -- (m-3-2.center)
+        (m-1-5.center) -- (m-3-3.center)
+      ;
+    \end{tikzpicture}
+    \]
+
+De esta forma encontramos que $\det(R)=1$
+
+\item Ya que el determinante es 1, podemos hallar la matriz adjunta $R^*$, que nos da:
+
+ \[
+    R^*=\begin{pmatrix}
+      \frac{\sqrt{2}}{2}&-\frac{\sqrt{2}}{2}&0\\
+
+      \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+
+      0&0&1
+    \end{pmatrix}
+  \]
+
+  \item Luego se halla la matriz transpuesta de la adjunta, que es:
+  
+  
+  \[
+      (R^*)^T=\begin{pmatrix}
+        \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+  
+        -\frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+  
+        0&0&1
+      \end{pmatrix}
+    \]
+
+
+    
+\end{enumerate}
+
+
+\clearpage
+
 \section{Ejercicio 3}
     \textit{Consideremos la matriz:}
     
@@ -31,8 +267,7 @@
         \end{pmatrix}
         \]
 
-    \textit{¿Para que valores de $\alpha$ la matriz no es invertible?}
-
+    \textit{¿Para qué valores de $\alpha$ la matriz no es invertible?}
     
 \textbf{Solución:}
 Para saber si es invertible, hay una propiedad de los \emph{determinantes} que indica que:
@@ -42,7 +277,7 @@ Una matriz A tiene inversa si su determinante cumple que $\det(A) \neq 0$ (matri
 Se pueden reducir muchos pasos calculando el determinante primero. Para la matriz \emph{R} el determinante está dado por:
 
 \begin{enumerate}
-    \item Al ser una matriz 3$\times$3 se puede usar la \emph{regla de Sarrus} de la siguente forma, teniendo en cuenta que las diagonales van de izquierda a derecha, rojas para las descendentes y azules para las ascendentes:
+    \item Al ser una matriz 3$\times$3 se puede usar la \emph{regla de Sarrus} de la siguiente forma, teniendo en cuenta que las diagonales van de izquierda a derecha, rojas para las descendentes y azules para las ascendentes:
     % ENTER THE SARRUS THINGY HERE
     \[
     \det(R) =
@@ -76,18 +311,18 @@ Se pueden reducir muchos pasos calculando el determinante primero. Para la matri
     
     Suma de diagonales descendentes = $\alpha*1*\alpha + (\alpha-2)*3*(2+\alpha) + (\alpha-6)*1*\alpha = 5\alpha^{2}-6\alpha-12$
 
-    Suma de diagonales ascendentes = $(2+\alpha)*1*(\alpha-6) + \alpha*3*\alpha + \alpha*1*(a-2) = 5\alpha^{2}-6\alpha-12$
+    Suma de diagonales ascendentes = $(2+\alpha)*1*(\alpha-6) + \alpha*3*\alpha + \alpha*1*(\alpha-2) = 5\alpha^{2}-6\alpha-12$
 
-   \item Una vez obtenidas ambas sumas, se debe restar el resultado de la suma de la diagonales descendentes con las de las ascendentes, lo que nos da cero: 
+   \item Una vez obtenidas ambas sumas, se debe restar el resultado de la suma de las diagonales descendentes con las de las ascendentes, lo que nos da cero: 
    
    $5\alpha^{2}-6\alpha-12$-$(5\alpha^{2}-6\alpha-12)$ = 0
 
-   Es decir, el $\det(R)=0$, lo cual según las propiedades de los determinantes significa que no la matriz no es regular, es decir, no es invertible.
+   Es decir, el $\det(R)=0$, lo cual según las propiedades de los determinantes significa que la matriz no es regular, es decir, no es invertible para todo $a \in \mathbb{R}$. 
 
 \end{enumerate}
 \clearpage
 \section{Ejercicio 4}
-\textit{Analiza el sistema de ecuaciones lineales que se indica a continuación según los valores de los parámetros a y b (ambos pertenecientes a $\mathbb{R}$)}
+\textit{Analiza el sistema de ecuaciones lineales que se indica a continuación según los valores de los parámetros $a$ y $b$ (ambos pertenecientes a $\mathbb{R}$)}
 
 \[
 \begin{cases}
@@ -97,6 +332,7 @@ x + y + (a-1)z = 1
 \end{cases}
 \]
 
+\textbf{Solución:}
 \begin{enumerate}
   \item Para analizar el sistema, se usa una matriz aumentada, quedando de la siguiente forma:
   
@@ -110,9 +346,9 @@ x + y + (a-1)z = 1
     \right)
   \]
 
-  \item De dicha matriz aumentada se puede hallar el determinantes de la matriz 3$\times$3 de coeficientes (sin tener en cuenta el vector solución $(\begin{matrix}
+  \item De dicha matriz aumentada se puede hallar el determinante de la matriz 3$\times$3 de coeficientes (sin tener en cuenta el vector de términos independientes $(\begin{matrix}
     3 & b & 1
-  \end{matrix})$)
+  \end{matrix})$).
 
   Para esto se usa la regla de Sarrus igual que en el ejercicio 3, obteniendo así:
 
@@ -145,7 +381,7 @@ x + y + (a-1)z = 1
 
   Yendo de izquierda a derecha se obtiene la suma de los productos de las diagonales descendentes (rojas), y a dicho resultado se le resta la suma de los productos de las diagonales ascendentes (azules) y obtenemos:
 
-  Suma de las diagonales descendentes = $1*a*a-1 + 2*3*1 + (-1)*2*1 = a^2-a+4$
+  Suma de las diagonales descendentes = $1*a*(a-1) + 2*3*1 + (-1)*2*1 = a^2-a+4$
 
   Suma de las diagonales ascendentes = $1*a*(-1)+1*3*1+(a-1)*2*2 = 3a-1$
 
@@ -153,11 +389,11 @@ x + y + (a-1)z = 1
 
   $a^2-a+4-(3a-1) = a^2-4a+5$ 
 
-  \item Recordemos que la regla de Sarrus se aplica para hallar el determinante, por lo que se iguala a cero para poder comprobar si hay alguna propiedad que se aplica en caso de que su determinante sea cero:
+  \item Recordemos que la regla de Sarrus se aplica para hallar el determinante, por lo que se iguala a cero, ya que se busca para qué valores de $a$ el determinante se anula, porque son los casos donde el rango podría bajar y habría que revisarlos aparte:
   
   $a^2-4a+5=0$
 
-  Se puede usar la fórmula cuadrática para hallar los valores de \emph{a} que hagan cero la ecuación:
+  Se puede usar la fórmula cuadrática para hallar los valores de $a$ que hagan cero la ecuación:
 
   \[
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -165,13 +401,13 @@ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 
 Una propiedad útil aquí es revisar el discriminante, es decir ${b^2 - 4ac} \geq 0$. Se reemplazan con los coeficientes de la expresión que obtuvimos:
 
-${-4^2-4(1)(5)} = 16 - 20 = -4$
+${(-4)^2-4(1)(5)} = 16 - 20 = -4$
 
 El discriminante dentro de la fórmula cuadrática está dentro de una raíz cuadrada, por lo que no está definido para valores negativos como el $-4$. Puede decirse entonces que no existen valores en los números reales $\mathbb{R}$ que hagan que el determinante sea igual a cero.
 
 \item De lo anterior, si no existen valores en el conjunto de los números reales que hagan cero al determinante, se puede deducir algo interesante del \emph{rango} de la matriz. Si el determinante de una matriz A de tamaño 3$\times$3 es distinto de cero, se puede decir que el $\text{rg}(A) \leq 3$. Como la matriz inicial era una matriz ampliada, el rango también se aplica a ella.
 
-\item Dado que el rango de nuestra matriz ampliada es $3$, que equivale al número de incógnitas del sistema de ecuaciones inicial, se puede decir que es un sistema \emph{compatible} pues tiene solución. Además, al no haber variables libres, se puede concluir que es entonces \emph{compatible determinado}, por lo que tendrá una única solución
+\item Dado que el rango de nuestra matriz ampliada es $3$, que equivale al número de incógnitas del sistema de ecuaciones inicial, se puede decir que es un sistema \emph{compatible} pues tiene solución. Además, al no haber variables libres, se puede concluir que es entonces \emph{compatible determinado}, por lo que tendrá una única solución. Así, para todo $a,b \in \mathbb{R}$ el sistema es compatible determinado.
 
 \end{enumerate}
 
