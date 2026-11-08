@@ -508,13 +508,13 @@ x + y + (a-1)z = 1
 x = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A}
 \]
 
-Una propiedad útil aquí es revisar el discriminante, es decir ${B^2 - 4AC} \geq 0$. Se reemplazan con los coeficientes de la expresión que obtuvimos:
+Una propiedad útil aquí es revisar el discriminante, es decir ${B^2 - 4AC} \geq 0$. Se reemplazan los valores $A=1$, $B=-4$ y $C=5$, que son los coeficientes de $a^2-4a+5$:
 
 ${(-4)^2-4(1)(5)} = 16 - 20 = -4$
 
 El discriminante dentro de la fórmula cuadrática está dentro de una raíz cuadrada, por lo que no está definido para valores negativos como el $-4$. Puede decirse entonces que no existen valores en los números reales $\mathbb{R}$ que hagan que el determinante sea igual a cero.
 
-\item De lo anterior, si no existen valores en el conjunto de los números reales que hagan cero al determinante, se puede deducir algo interesante del \emph{rango} de la matriz. Si el determinante de una matriz A de tamaño 3$\times$3 es distinto de cero, se puede decir que el $3=\text{rg}(A)\le\text{rg}(A|b)\le 3$
+\item De lo anterior, si no existen valores en el conjunto de los números reales que hagan cero al determinante, se puede deducir algo interesante del \emph{rango} de la matriz. Si el determinante de una matriz $A$ de tamaño 3$\times$3 es distinto de cero, entonces $\text{rg}(A)=3$. Como la matriz ampliada $(A|b)$ tiene solo 3 filas, su rango no puede superar 3, así que $3=\text{rg}(A)\le\text{rg}(A|b)\le 3$, es decir, $\text{rg}(A|b)=3$.
 
 \item Dado que el rango de nuestra matriz ampliada es $3$, que equivale al número de incógnitas del sistema de ecuaciones inicial, se puede decir que es un sistema \emph{compatible} pues tiene solución. Además, al no haber variables libres, se puede concluir que es entonces \emph{compatible determinado}, por lo que tendrá una única solución. Así, para todo $a,b \in \mathbb{R}$ el sistema es compatible determinado.
 
