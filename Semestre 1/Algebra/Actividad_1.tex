@@ -14,12 +14,13 @@
 \usepackage{parskip}     % separa párrafos sin sangría
 \title{Actividad 1: Actividades de repaso de secundaria}
 \author{Daniel Steven Montoya Rojas}
-\date{Noviembre 2026}
+\date{Noviembre 2026 \\ UNIR}
 \begin{document} % BEGIN DOCUMENT
 \maketitle
 
 \section{Ejercicio 1}
-  \textit{Hallar la ecuación de la circunferencia} $x^2+y^2+ax+by+c=0$ \textit{y que pasa por los puntos:} $(-2,1), (5,0)$ y $(4,1)$
+  \textit{Hallar la ecuación de la circunferencia} $x^2+y^2+ax+by+c=0$ \textit{y que pasa por los puntos:} $(-2, 1), (5, 0)$ y $(4, 1)$
+
 \textbf{Solución:}
 
 \begin{enumerate}
@@ -48,7 +49,7 @@
 \end{cases}
 \]
 
-\item Se puede crear una matriz escalonada para resolver dicho sistema de ecuaciones, de modo que tenemos: 
+\item Se puede crear una matriz ampliada para resolver dicho sistema de ecuaciones, de modo que tenemos: 
 
 \[
 \begin{pmatrix}
@@ -70,7 +71,7 @@ Al hacer operaciones elementales se puede llevar dicha matriz a su forma escalon
 
 Esto nos da que $a=-2$, $b=6$ y $c=-15$.
 
-\item Una vez obtenidos dichos valores, es posible reemplazarlos en la ecuación canónica mencionada en el primer paso. Al expandir dicha ecuación tenemos:
+\item Una vez obtenidos dichos valores, es posible compararlos con la ecuación canónica mencionada en el primer paso. Al expandir dicha ecuación tenemos:
 
 \[
   x^2-2xh+h^2+y^2-2yk+k^2-r^2=0
@@ -90,9 +91,9 @@ $b=-2k$, por tanto $k=-\frac{b}{2}$
 
 $c=h^2+k^2-r^2$, por tanto si se despeja $r$ y se reemplaza $h$ y $k$ por $a$ y $b$ respectivamente, tenemos que: 
 
-$r=\pm \frac{1}{2}\sqrt{a^2+b^2-4c}$
+$r=\pm \frac{1}{2}\sqrt{a^2+b^2-4c}$, pero ya que un radio no puede ser negativo, se puede dejar como $r=\frac{1}{2}\sqrt{a^2+b^2-4c}$.
 
-\item Conociendo ahora los valores de $a$,$b$ y $c$ podemos obtener el resto de las ecuaciones anteriores al reemplazar y nos queda que:
+\item Conociendo ahora los valores de $a$, $b$ y $c$ podemos obtener los demás valores ($h$, $k$, $r$) al reemplazar y nos queda que:
 
 $h=1$
 
@@ -100,7 +101,7 @@ $k=-3$
 
 $r=5$
 
-Es decir, el centro de la circunferencia está en el punto $(1,-3)$ y esta tiene un radio de $5$ unidades, y todos los puntos mencionados $(-2,1), (5,0)$,$(4,1)$ pertenecen a dicha circunferencia.
+Es decir, el centro de la circunferencia está en el punto $(1,-3)$ y esta tiene un radio de $5$ unidades, y todos los puntos mencionados $(-2,1)$, $(5,0)$, $(4,1)$ pertenecen a dicha circunferencia.
 
 De manera gráfica, la circunferencia se vería así:
 
@@ -157,7 +158,7 @@ De manera gráfica, la circunferencia se vería así:
 
 \section{Ejercicio 2}
 
-  \textit{Una rotación en $\mathbb{R}^3$ de $45$ respecto al eje vertifcal se puede expresar de la siguiente manera matricial}
+  \textit{Una rotación en $\mathbb{R}^3$ de $45^{\circ}$ respecto al eje vertical se puede expresar de la siguiente manera matricial}
 
   \[
     R=\begin{pmatrix}
@@ -169,7 +170,7 @@ De manera gráfica, la circunferencia se vería así:
     \end{pmatrix}
   \]
 
-  \textit{¿Cuál es su significado geométrico en $R^-1$?}
+  \textit{¿Cuál es su significado geométrico en $R^{-1}$?}
 
   \textit{¿Qué valor se obtiene si se aplica la rotación a $x=(-1, 2, 1)^T$?}
 
@@ -179,7 +180,7 @@ De manera gráfica, la circunferencia se vería así:
 \begin{enumerate}
   \item La matriz inversa puede hallarse de la siguiente manera:
   \[
-    R^-1=\frac{(R^*)^T}{\det(R)}
+    R^{-1}=\frac{(R^*)^T}{\det(R)}
   \]
 
   Donde:
@@ -247,9 +248,117 @@ De esta forma encontramos que $\det(R)=1$
       \end{pmatrix}
     \]
 
+\item Al operar con la ecuación del paso 1, tenemos entonces que:
+
+\[
+      R^{-1}=\frac{(R^*)^T}{\det(R)}=\begin{pmatrix}
+        \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+  
+        -\frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+  
+        0&0&1
+      \end{pmatrix}
+\]
+
+Es decir que $R^{-1}=R^T$ y $R^*=R$.
+
+De lo anterior se puede decir entonces que $R$ es una matriz ortogonal, pues su transpuesta es igual a su inversa, por tanto $R^{-1}R=R^TR=I$.
+
+Así, el significado geométrico de $R^{-1}$ es que, ya que $R$ representa una rotación de $45^{\circ}$ respecto al eje $z$ en sentido antihorario, entonces la matriz inversa $R^{-1}$ representa un giro de $45^{\circ}$ en sentido contrario, es decir, en sentido horario sobre el mismo eje.
+
+\item Si se aplica la rotación a $x=(-1, 2, 1)^T$ tenemos que:
+
+\[
+x=\begin{pmatrix}
+  -1\\
+  2\\
+  1
+\end{pmatrix}
+\]
+
+Si planteamos que $y=Rx$ entonces:
+
+\[
+y=Rx=\begin{pmatrix}
+      \frac{\sqrt{2}}{2}&-\frac{\sqrt{2}}{2}&0\\
+
+      \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+
+      0&0&1
+    \end{pmatrix}\begin{pmatrix}
+  -1\\
+
+  2\\
+
+  1
+\end{pmatrix}=\begin{pmatrix}
+
+  -\frac{3\sqrt{2}}{2}\\
+
+  \frac{\sqrt{2}}{2}\\
+
+  1
+\end{pmatrix}
+\]
+
+Como $R$ rota $45^{\circ}$ en sentido antihorario, al aplicar dicha rotación a $x$ se obtiene el mismo efecto, $45^{\circ}$ sobre el eje $z$. Esto es visible ya que la tercera componente del vector $y$ no cambia, se mantiene en $1$.
+
+Se puede decir que $R$ es ortogonal con $\det R=1$, ya que el módulo de los vectores no cambia.
+
+\[
+\|\mathbf{x}\| = \sqrt{(-1)^2 + 2^2 + 1^2} = \sqrt{6}
+\]
+
+\[
+\|\mathbf{y}\| = \|\mathbf{Rx}\| = \sqrt{\left(-\frac{3\sqrt{2}}{2}\right)^2 + \left(\frac{\sqrt{2}}{2}\right)^2 + 1^2} = \sqrt{6}
+\]
+
+Es decir, $\|\mathbf{Rx}\| = \|\mathbf{x}\| $
+
+\item Para finalizar, si al aplicar la rotación se obtiene $y=(1,1,-2)^T$, entonces el valor de partida se puede hallar así:
+
+Se sabe que $Rx=y$, por lo que multiplicando por la matriz inversa se tiene $R^{-1}Rx=R^{-1}y$, es decir que $x=R^{-1}y$.
+
+Ya sabemos el valor de $R^{-1}$ por lo que al operar:
+
+
+\[
+x=R^{-1}y=\begin{pmatrix}
+      \frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+
+      -\frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}&0\\
+
+      0&0&1
+    \end{pmatrix}\begin{pmatrix}
+  1\\
+
+  1\\
+
+  -2
+\end{pmatrix}=\begin{pmatrix}
+
+  \sqrt{2}\\
+
+  0\\
+
+  -2
+\end{pmatrix}
+\]
+
+Es decir que el vector inicial que gira $45^{\circ}$ es:
+
+\[
+x=\begin{pmatrix}
+  \sqrt{2}\\
+  0\\
+  -2
+\end{pmatrix}
+\]
 
     
 \end{enumerate}
+
+
 
 
 \clearpage
@@ -272,7 +381,7 @@ De esta forma encontramos que $\det(R)=1$
 \textbf{Solución:}
 Para saber si es invertible, hay una propiedad de los \emph{determinantes} que indica que:
 
-Una matriz A tiene inversa si su determinante cumple que $\det(A) \neq 0$ (matriz regular). De lo contrario, se dice que la matriz inversa de A, denominada $A^{-1}$ no existe. Es decir, no es una matriz regular.
+Una matriz A tiene inversa si y solo si su determinante cumple que $\det(A) \neq 0$ (matriz regular). De lo contrario, se dice que la matriz inversa de A, denominada $A^{-1}$ no existe. Es decir, no es una matriz regular.
 
 Se pueden reducir muchos pasos calculando el determinante primero. Para la matriz \emph{R} el determinante está dado por:
 
@@ -309,15 +418,15 @@ Se pueden reducir muchos pasos calculando el determinante primero. Para la matri
 
     \item Una vez trazadas las diagonales con el método de Sarrus, se suman los productos de las diagonales descendentes (rojas) y a ese total se le resta la suma de los productos de las diagonales ascendentes (azules):
     
-    Suma de diagonales descendentes = $\alpha*1*\alpha + (\alpha-2)*3*(2+\alpha) + (\alpha-6)*1*\alpha = 5\alpha^{2}-6\alpha-12$
+    Suma de diagonales descendentes = $\alpha\cdot1\cdot\alpha + (\alpha-2)\cdot3\cdot(2+\alpha) + (\alpha-6)\cdot1\cdot\alpha = 5\alpha^{2}-6\alpha-12$
 
-    Suma de diagonales ascendentes = $(2+\alpha)*1*(\alpha-6) + \alpha*3*\alpha + \alpha*1*(\alpha-2) = 5\alpha^{2}-6\alpha-12$
+    Suma de diagonales ascendentes = $(2+\alpha)\cdot1\cdot(\alpha-6) + \alpha\cdot3\cdot\alpha + \alpha\cdot1\cdot(\alpha-2) = 5\alpha^{2}-6\alpha-12$
 
-   \item Una vez obtenidas ambas sumas, se debe restar el resultado de la suma de las diagonales descendentes con las de las ascendentes, lo que nos da cero: 
+   \item Una vez obtenidas ambas sumas, se debe restar a la suma de las descendentes la suma de las ascendentes, lo que nos da cero: 
    
-   $5\alpha^{2}-6\alpha-12$-$(5\alpha^{2}-6\alpha-12)$ = 0
+   $5\alpha^{2}-6\alpha-12-(5\alpha^{2}-6\alpha-12) = 0$
 
-   Es decir, el $\det(R)=0$, lo cual según las propiedades de los determinantes significa que la matriz no es regular, es decir, no es invertible para todo $a \in \mathbb{R}$. 
+   Es decir, el $\det(R)=0$, lo cual según las propiedades de los determinantes significa que la matriz no es regular, es decir, no es invertible para todo $\alpha \in \mathbb{R}$. 
 
 \end{enumerate}
 \clearpage
@@ -381,9 +490,9 @@ x + y + (a-1)z = 1
 
   Yendo de izquierda a derecha se obtiene la suma de los productos de las diagonales descendentes (rojas), y a dicho resultado se le resta la suma de los productos de las diagonales ascendentes (azules) y obtenemos:
 
-  Suma de las diagonales descendentes = $1*a*(a-1) + 2*3*1 + (-1)*2*1 = a^2-a+4$
+  Suma de las diagonales descendentes = $1 \cdot a \cdot (a-1) + 2\cdot3\cdot1 + (-1)\cdot2\cdot1 = a^2-a+4$
 
-  Suma de las diagonales ascendentes = $1*a*(-1)+1*3*1+(a-1)*2*2 = 3a-1$
+  Suma de las diagonales ascendentes = $1 \cdot a \cdot(-1)+1\cdot3\cdot1+(a-1)\cdot2\cdot2 = 3a-1$
 
   Lo que nos da:
 
@@ -396,16 +505,16 @@ x + y + (a-1)z = 1
   Se puede usar la fórmula cuadrática para hallar los valores de $a$ que hagan cero la ecuación:
 
   \[
-x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+x = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A}
 \]
 
-Una propiedad útil aquí es revisar el discriminante, es decir ${b^2 - 4ac} \geq 0$. Se reemplazan con los coeficientes de la expresión que obtuvimos:
+Una propiedad útil aquí es revisar el discriminante, es decir ${B^2 - 4AC} \geq 0$. Se reemplazan con los coeficientes de la expresión que obtuvimos:
 
 ${(-4)^2-4(1)(5)} = 16 - 20 = -4$
 
 El discriminante dentro de la fórmula cuadrática está dentro de una raíz cuadrada, por lo que no está definido para valores negativos como el $-4$. Puede decirse entonces que no existen valores en los números reales $\mathbb{R}$ que hagan que el determinante sea igual a cero.
 
-\item De lo anterior, si no existen valores en el conjunto de los números reales que hagan cero al determinante, se puede deducir algo interesante del \emph{rango} de la matriz. Si el determinante de una matriz A de tamaño 3$\times$3 es distinto de cero, se puede decir que el $\text{rg}(A) \leq 3$. Como la matriz inicial era una matriz ampliada, el rango también se aplica a ella.
+\item De lo anterior, si no existen valores en el conjunto de los números reales que hagan cero al determinante, se puede deducir algo interesante del \emph{rango} de la matriz. Si el determinante de una matriz A de tamaño 3$\times$3 es distinto de cero, se puede decir que el $3=\text{rg}(A)\le\text{rg}(A|b)\le 3$
 
 \item Dado que el rango de nuestra matriz ampliada es $3$, que equivale al número de incógnitas del sistema de ecuaciones inicial, se puede decir que es un sistema \emph{compatible} pues tiene solución. Además, al no haber variables libres, se puede concluir que es entonces \emph{compatible determinado}, por lo que tendrá una única solución. Así, para todo $a,b \in \mathbb{R}$ el sistema es compatible determinado.
 
