@@ -1,0 +1,408 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{matrix,calc,babel}
+% sarrus = largo y posicion
+%   largo:    positivo = línea más corta, negativo = más larga
+%   posicion: positivo = mueve la línea hacia abajo, negativo = hacia arriba
+\tikzset{sarrus/.style args={#1 y #2}{shorten <= #1 + #2, shorten >= #1-#2}}
+\usepackage{parskip}     % separa párrafos sin sangría
+\title{Actividad 1 de Cálculo}
+\author{Daniel Steven Montoya Rojas}
+\date{Noviembre 2026 \\ UNIR}
+\begin{document}
+
+\subsection*{Ejercicio 1}
+
+Simplifique:
+\[
+\begin{aligned}
+\frac{a^{3}b^{4}c^{7}}{a^{-2}b^{5}\sqrt{c}}
+&= a^{3-(-2)}b^{4-5}c^{7-\frac{1}{2}} \\
+&= a^{5}b^{-1}c^{\frac{13}{2}} \\
+&= \frac{a^{5}\sqrt{c^{13}}}{b}.
+\end{aligned}
+\]
+
+\subsection*{Ejercicio 2}
+
+Calcular el cociente de potencias:
+\[
+\frac{2^{3}\cdot 3^{2}}{3^{3}\cdot 2}
+= \frac{2^{2}}{3}
+= \frac{4}{3}.
+\]
+
+\subsection*{Ejercicio 3}
+
+Calcular:
+\[
+\begin{aligned}
+\frac{\left(2\frac{3}{9}\div 3\right)^{-1}}
+{\left(\frac{9}{4}\right)^{2}
+ \left(\frac{2}{5}\right)^{-1}}
+&=
+\frac{\left(\frac{\frac{6}{9}}{\frac{3}{1}}\right)^{-1}}
+{\frac{9^{2}}{4^{2}}\cdot\frac{5}{2}} \\[6pt]
+&=
+\frac{\frac{\frac{9}{6}}{\frac{1}{3}}}
+{\frac{81\cdot 5}{32}} \\[6pt]
+&=
+\frac{\frac{27}{6}}{\frac{405}{32}} \\[6pt]
+&=
+\frac{27\cdot 32}{6\cdot 405} \\[6pt]
+&= \frac{16}{45}
+\end{aligned}
+\]
+
+\subsection*{Ejercicio 4}
+
+Hallar \(Y\):
+\[
+\log_{2}(Y^{3})=6
+\;\Longrightarrow\;
+3\log_{2}Y=6
+\;\Longrightarrow\;
+\log_{2}Y=\frac{6}{3}=2.
+\]
+
+Si
+\[
+2^{2}=Y,
+\]
+entonces
+\[
+Y=4.
+\]
+
+\subsection*{Ejercicio 5}
+
+Sea \(\log_{10}2=0.3010\). Hallar
+\(\log_{10}\sqrt[4]{8}\):
+\[
+\begin{aligned}
+\log_{10}\sqrt[4]{8}
+&= \log_{10}\left(8^{\frac{1}{4}}\right) \\
+&= \frac{1}{4}\log_{10}8 \\
+&= \frac{1}{4}\log_{10}(2^{3}) \\
+&= \frac{1}{4}\cdot 3\log_{10}2 \\
+&= \frac{3}{4}(0.3010) \\
+&= \frac{0.903}{4} \\
+&= 0.22575.
+\end{aligned}
+\]
+
+O también se puede expresar en fracción como:
+\[
+\log_{10}\sqrt[4]{8}=\frac{903}{4000}.
+\]
+
+\subsection*{Ejercicio 6}
+
+Convertir a ángulos sexagesimales:
+\[
+3\,\mathrm{rad}\cdot\frac{180^\circ}{\pi}
+=\frac{540^\circ}{\pi}
+\approx 171.89^\circ.
+\]
+
+\[
+\frac{2\pi}{5}\cdot\frac{180^\circ}{\pi}
+=\frac{360^\circ}{5}
+=72^\circ.
+\]
+
+\[
+\frac{3\pi}{20}\cdot\frac{180^\circ}{\pi}
+=\frac{540^\circ}{20}
+=27^\circ.
+\]
+
+\subsection*{Ejercicio 7}
+
+Sabiendo que \(\cos(\alpha)=\frac{1}{4}\) y que el
+ángulo está en el primer cuadrante, hallar las restantes
+razones trigonométricas para dicho ángulo.
+
+Usando \(h\) para la hipotenusa, \(c_o\) para el cateto
+opuesto y \(c_a\) para el cateto adyacente:
+\[
+\cos(\alpha)=\frac{c_o}{h},
+\qquad
+\sin(\alpha)=\frac{c_a}{h},
+\qquad
+\tan(\alpha)=\frac{c_a}{c_o}.
+\]
+
+Como
+\[
+\cos(\alpha)=\frac{1}{4},
+\]
+por tanto,
+\[
+c_o=1,
+\qquad
+h=4.
+\]
+
+Por el teorema de Pitágoras:
+\[
+\begin{aligned}
+h^{2} &= (c_a)^{2}+(c_o)^{2}, \\
+h^{2}-(c_o)^{2} &= (c_a)^{2}, \\
+4^{2}-1^{2} &= (c_a)^{2}, \\
+\sqrt{16-1} &= c_a, \\
+\sqrt{15} &= c_a.
+\end{aligned}
+\]
+
+Entonces:
+\[
+\sin(\alpha)=\frac{\sqrt{15}}{4},
+\qquad
+\tan(\alpha)
+=\frac{\frac{\sqrt{15}}{4}}{1}
+=\frac{\sqrt{15}}{4}.
+\]
+
+\[
+\cot(\alpha)
+=\frac{\frac{1}{4}}{\frac{\sqrt{15}}{4}}
+=\frac{1}{\sqrt{15}}
+=\frac{\sqrt{15}}{15}.
+\]
+
+\[
+\csc(\alpha)
+=\frac{1}{\sin(\alpha)}
+=\frac{1}{\frac{\sqrt{15}}{4}}
+=\frac{4}{\sqrt{15}}
+=\frac{4\sqrt{15}}{15}.
+\]
+
+\[
+\sec(\alpha)
+=\frac{1}{\cos(\alpha)}
+=\frac{1}{\frac{1}{4}}
+=4.
+\]
+
+\subsection*{Ejercicio 8}
+
+Hallar la altura de una torre sabiendo que la sombra mide
+\(271\) metros, cuando los rayos solares forman un ángulo
+de \(30^\circ\).
+
+En el triángulo:
+\[
+a=\text{altura},
+\qquad
+b=271\,\mathrm{m},
+\qquad
+A=30^\circ,
+\qquad
+C=90^\circ.
+\]
+
+Ley de cosenos:
+\[
+a^{2}=b^{2}+c^{2}-2bc\cos(A).
+\]
+
+Ley de senos:
+\[
+\frac{a}{\sin(A)}
+=\frac{b}{\sin(B)}
+=\frac{c}{\sin(C)}.
+\]
+
+De allí:
+\[
+\frac{a}{\sin(A)}=\frac{c}{\sin(C)}
+\;\Longrightarrow\;
+a=\frac{c\sin(A)}{\sin(C)}.
+\]
+
+Para el triángulo rectángulo:
+\[
+\cos(A)=\frac{b}{c},
+\qquad
+\sin(A)=\frac{a}{c},
+\qquad
+\tan(A)=\frac{a}{b}.
+\]
+
+Por tanto:
+\[
+\begin{aligned}
+b\tan(A)&=a, \\
+b\tan(30^\circ)&=a.
+\end{aligned}
+\]
+
+Como
+\[
+\tan(30^\circ)=\frac{\frac{1}{2}}{\frac{\sqrt{3}}{2}},
+\]
+se tiene:
+\[
+271\,\mathrm{m}\cdot
+\frac{\frac{1}{2}}{\frac{\sqrt{3}}{2}}
+=a
+\;\Longrightarrow\;
+271\,\mathrm{m}\cdot\frac{1}{\sqrt{3}}=a.
+\]
+
+\[
+a\approx 156.46\,\mathrm{m}.
+\]
+
+\subsection*{Ejercicio 9}
+
+Calcular:
+\[
+\cos\left(\frac{5\pi}{12}\right).
+\]
+
+Primero:
+\[
+\frac{5\pi}{12}\cdot\frac{180^\circ}{\pi}=75^\circ.
+\]
+
+Además:
+\[
+75^\circ=30^\circ+45^\circ,
+\qquad
+\frac{5\pi}{12}=\frac{\pi}{6}+\frac{\pi}{4}.
+\]
+
+Entonces:
+\[
+\begin{aligned}
+\cos\left(\frac{\pi}{6}+\frac{\pi}{4}\right)
+&=
+\cos\left(\frac{\pi}{6}\right)
+\sin\left(\frac{\pi}{4}\right)
+-
+\cos\left(\frac{\pi}{4}\right)
+\sin\left(\frac{\pi}{6}\right) \\
+&=
+\frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2}
+-
+\frac{\sqrt{2}}{2}\cdot\frac{1}{2} \\
+&=
+\frac{\sqrt{6}}{4}-\frac{\sqrt{2}}{4} \\
+&=
+\frac{\sqrt{6}-\sqrt{2}}{4}.
+\end{aligned}
+\]
+
+Valores de referencia:
+\[
+\begin{array}{c|ccccc}
+\theta & 0 & \frac{\pi}{6} & \frac{\pi}{4}
+& \frac{\pi}{3} & \frac{\pi}{2} \\ \hline
+\sin(\theta) & 0 & \frac{1}{2} & \frac{\sqrt{2}}{2}
+& \frac{\sqrt{3}}{2} & 1 \\[4pt]
+\cos(\theta) & 1 & \frac{\sqrt{3}}{2}
+& \frac{\sqrt{2}}{2} & \frac{1}{2} & 0
+\end{array}
+\]
+
+Calcular también:
+\[
+\cos\left(\frac{7\pi}{6}\right).
+\]
+
+\[
+\frac{7\pi}{6}\cdot\frac{180^\circ}{\pi}=210^\circ.
+\]
+
+\[
+180^\circ+30^\circ=210^\circ,
+\qquad
+\pi+\frac{\pi}{6}=\frac{7\pi}{6}.
+\]
+
+El ángulo está en el tercer cuadrante; por tanto:
+\[
+\cos\left(\frac{7\pi}{6}\right)
+=-\cos\left(\frac{\pi}{6}\right)
+=-\frac{\sqrt{3}}{2}.
+\]
+
+\subsection*{Ejercicio 10}
+
+Hallar seno, coseno y tangente de \(105^\circ\) en función
+del ángulo \(210^\circ\).
+
+Razones del ángulo mitad:
+\[
+\sin\left(\frac{\alpha}{2}\right)
+=\sqrt{\frac{1-\cos(\alpha)}{2}},
+\]
+\[
+\cos\left(\frac{\alpha}{2}\right)
+=\sqrt{\frac{1+\cos(\alpha)}{2}},
+\]
+\[
+\tan\left(\frac{\alpha}{2}\right)
+=\sqrt{\frac{1-\cos(\alpha)}{1+\cos(\alpha)}}.
+\]
+
+Tenemos:
+\[
+\frac{210^\circ}{2}=105^\circ,
+\qquad
+210^\circ=\frac{7\pi}{6},
+\qquad
+\cos(210^\circ)=-\frac{\sqrt{3}}{2}.
+\]
+
+Para el seno:
+\[
+\begin{aligned}
+\sin(105^\circ)
+&=\sqrt{\frac{1-\cos(210^\circ)}{2}} \\
+&=\sqrt{\frac{1-\left(-\frac{\sqrt{3}}{2}\right)}{2}} \\
+&=\sqrt{\frac{1+\frac{\sqrt{3}}{2}}{2}} \\
+&=\sqrt{\frac{\frac{2+\sqrt{3}}{2}}{2}} \\
+&=\frac{\sqrt{2+\sqrt{3}}}{2}.
+\end{aligned}
+\]
+
+Para el coseno:
+\[
+\begin{aligned}
+\cos(105^\circ)
+&=\sqrt{\frac{1+\cos(210^\circ)}{2}} \\
+&=\sqrt{\frac{1+\left(-\frac{\sqrt{3}}{2}\right)}{2}} \\
+&=\sqrt{\frac{1-\frac{\sqrt{3}}{2}}{2}} \\
+&=\sqrt{\frac{\frac{2-\sqrt{3}}{2}}{2}} \\
+&=-\frac{\sqrt{2-\sqrt{3}}}{2}.
+\end{aligned}
+\]
+
+Para la tangente, los factores \(2\) de los denominadores
+se simplifican:
+\[
+\begin{aligned}
+\tan(105^\circ)
+&=\frac{\sqrt{2+\sqrt{3}}}{-\sqrt{2-\sqrt{3}}} \\
+&=-\sqrt{\frac{2+\sqrt{3}}{2-\sqrt{3}}} \\
+&=-\sqrt{\frac{(2+\sqrt{3})(2+\sqrt{3})}{4-3}} \\
+&=-\sqrt{\frac{(2+\sqrt{3})^{2}}{1}} \\
+&=-(2+\sqrt{3}) \\
+&=-2-\sqrt{3}.
+\end{aligned}
+\]
+
+El signo negativo se debe a que \(105^\circ\) está en el
+segundo cuadrante, donde el coseno es negativo.
+
+\end{document}
