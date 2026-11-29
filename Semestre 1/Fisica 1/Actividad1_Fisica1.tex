@@ -2,11 +2,11 @@
 % Compilar con XeLaTeX.
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=2.45cm]{geometry}
-\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{fontspec,amsmath,setspace}
-\IfFontExistsTF{Calibri}
-  {\setmainfont{Calibri}}
-\onehalfspacing
+\setstretch{1.5}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \newcommand{\ud}[1]{\,\mathrm{#1}}
@@ -138,6 +138,45 @@ Sea \(r\) el radio horizontal de la trayectoria, \(m\) la masa del vehículo y \
 
 \subsection*{Marco de referencia unido al vehículo}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    fuerza/.style={->, very thick, blue!65!black},
+    ficticia/.style={->, very thick, dashed, red!70!black},
+    eje/.style={->, thin}
+]
+    \def\peralte{30}
+    \pgfmathsetmacro{\normal}{90+\peralte}
+
+    % Pavimento y horizontal de referencia
+    \draw[thick, gray] (180+\peralte:2.7) -- (\peralte:2.7);
+    \draw[dotted, gray] (-2.6,0) -- (2.7,0);
+    \node[below left] at (180+\peralte:2.7) {Interior};
+
+    % Ángulo del peralte
+    \draw (0.65,0) arc[start angle=0, end angle=\peralte, radius=0.65];
+    \node at (15:0.91) {$\theta$};
+
+    % Fuerzas sobre el vehículo, representado por el punto negro
+    \draw[fuerza] (0,0) -- (\normal:1.8) node[above] {$\vec N$};
+    \draw[fuerza] (0,0) -- (\peralte:2.05) node[above right] {$\vec f_s$};
+    \draw[fuerza] (0,0) -- (0,-1.65) node[below] {$m\vec g$};
+    \draw[ficticia] (0,0) -- (2.7,0)
+        node[right] {$F_{\mathrm{cf}}=m\frac{v^2}{r}$};
+    \fill (0,0) circle (1.7pt);
+
+    % Ejes del marco giratorio
+    \begin{scope}[shift={(-2.55,1.4)}]
+        \draw[eje] (0,0) -- (0.65,0) node[right] {$+x$};
+        \draw[eje] (0,0) -- (0,0.65) node[above] {$+y$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Diagrama de cuerpo libre en el marco unido al vehículo.
+La fuerza centrífuga ficticia apunta hacia el exterior de la curva.}
+\label{fig:dcl-vehiculo}
+\end{figure}
+
 Tomo el eje \(x\) horizontal y positivo hacia fuera de la curva y el eje \(y\) vertical y positivo hacia arriba. En este marco giratorio el vehículo está en reposo. Además del peso, la normal y el rozamiento, incluyo la fuerza centrífuga ficticia de magnitud \(mv^2/r\), hacia fuera de la curva. El equilibrio en cada eje da
 \[
 \begin{aligned}
@@ -157,6 +196,48 @@ v^2=gr\frac{\sin\theta-\mu\cos\theta}
 \]
 
 \subsection*{Marco fijo con origen en el centro de la curva}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    fuerza/.style={->, very thick, blue!65!black},
+    aceleracion/.style={->, very thick, densely dashed, green!45!black},
+    eje/.style={->, thin}
+]
+    \def\peralte{30}
+    \pgfmathsetmacro{\normal}{90+\peralte}
+
+    % Pavimento y horizontal de referencia
+    \draw[thick, gray] (180+\peralte:2.7) -- (\peralte:2.7);
+    \draw[dotted, gray] (-2.7,0) -- (2.6,0);
+    \node[below left] at (180+\peralte:2.7) {Interior};
+
+    % Ángulo del peralte
+    \draw (0.65,0) arc[start angle=0, end angle=\peralte, radius=0.65];
+    \node at (15:0.91) {$\theta$};
+
+    % Fuerzas sobre el vehículo
+    \draw[fuerza] (0,0) -- (\normal:1.8) node[above] {$\vec N$};
+    \draw[fuerza] (0,0) -- (\peralte:2.05) node[above right] {$\vec f_s$};
+    \draw[fuerza] (0,0) -- (0,-1.65) node[below] {$m\vec g$};
+
+    % Aceleración radial hacia el centro de la curva
+    \draw[aceleracion] (0,0) -- (-2.7,0)
+        node[above left] {$a_c=\frac{v^2}{r}$};
+    \fill (0,0) circle (1.7pt);
+
+    % Ejes del marco fijo
+    \begin{scope}[shift={(-2.0,1.4)}]
+        \draw[eje] (0,0) -- (-0.65,0) node[left] {$+r$};
+        \draw[eje] (0,0) -- (0,0.65) node[above] {$+y$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Diagrama de cuerpo libre en el marco fijo con origen en el
+centro de la curva. La aceleración centrípeta es horizontal y apunta
+hacia el centro.}
+\label{fig:dcl-centro}
+\end{figure}
 
 Elijo el sentido radial positivo hacia el centro y el sentido vertical positivo hacia arriba. En este marco fijo al suelo actúan las tres fuerzas reales. La aceleración radial es \(v^2/r\) y la vertical es cero. La segunda ley de Newton da
 \[
