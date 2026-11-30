@@ -3,6 +3,7 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=2.45cm]{geometry}
 \usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage{fontspec,amsmath,setspace}
@@ -10,131 +11,156 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \newcommand{\ud}[1]{\,\mathrm{#1}}
-\title{Actividad 1 - Resolución de problemas de cinemática y dinámica}
+\title{Actividad 1 -- Resolución de problemas de cinemática y dinámica}
 \author{Daniel Steven Montoya Rojas}
 \date{Noviembre 2026 \\ UNIR}
 \begin{document}
 \maketitle
 
+% ---------- Problema 1
 
 \section*{Problema 1. Caída libre y lanzamiento de dos piezas}
 
-Tomo el suelo como \(y=0\), con el eje vertical positivo hacia arriba y el eje horizontal positivo desde el dispositivo hacia la grúa. Desprecio el rozamiento del aire y uso \(g=9{,}8\ud{m/s^2}\).
+Se toma el suelo como el punto donde $y=0$, con el eje vertical positivo hacia arriba y el eje horizontal positivo desde el dispositivo hacia la grúa que está a la derecha. Se desprecia el rozamiento del aire y se usa \(g=9.8\ud{m/s^2}\).
 
-\subsection*{Tiempo de caída de la primera pieza}
+\subsection*{Hallar el tiempo de caída de la primera pieza}
 
-La primera pieza se suelta desde \(5\ud{m}\), así que \(v_{0y}=0\). Como la aceleración vertical es constante e igual a \(-g\), su posición viene dada por
+La primera pieza se suelta desde \(5\ud{m}\), así que \(v_{0y}=0\). Como la aceleración vertical es constante e igual a \(-g\), su posición está dada por
 \[
-y_1(t)=5\ud{m}-\frac12gt^2.
-\]
-Para hallar cuándo llega al suelo, igualo \(y_1(t)\) a cero y tomo la raíz positiva:
-\[
-t=\sqrt{\frac{2(5\ud{m})}{9{,}8\ud{m/s^2}}}
-  \approx \boxed{1{,}01\ud{s}}.
+y_1(t)=5\ud{m}-\frac12gt^2
 \]
 
-\subsection*{Ángulo de lanzamiento de la segunda pieza}
+Para hallar cuándo llega al suelo, se iguala \(y_1(t)\) a cero, se despeja el tiempo y se toma la raíz positiva:
+
+\[
+5\ud{m}-\frac12gt^2=0 \Longrightarrow
+t=\sqrt{\frac{2(5\ud{m})}{9.8\ud{m/s^2}}}
+  \approx \boxed{1.01\ud{s}}
+\]
+
+\subsection*{Hallar el ángulo de lanzamiento de la segunda pieza}
 
 Las piezas empiezan a moverse al mismo tiempo. Por eso la segunda debe recorrer \(10\ud{m}\) horizontalmente y llegar al suelo en el tiempo que tarda en caer la primera. Si \(y_{02}\) es la altura inicial de la segunda pieza, las ecuaciones en el instante del encuentro son
 \[
 10\ud{m}=v_{0x}t,\qquad
-0=y_{02}+v_{0y}t-\frac12gt^2.
+0=y_{02}+v_{0y}t-\frac12gt^2
 \]
-Del cálculo de la primera pieza sé que \(\tfrac12gt^2=5\ud{m}\). Despejo las dos componentes y las divido para obtener la tangente del ángulo:
+Del cálculo de la primera pieza se sabe que \(\tfrac12gt^2=5\ud{m}\). Se despejan las dos componentes y se dividen para obtener la tangente del ángulo:
 \[
 v_{0x}=\frac{10\ud{m}}{t},\qquad
 v_{0y}=\frac{5\ud{m}-y_{02}}{t},\qquad
 \tan\alpha=\frac{v_{0y}}{v_{0x}}
-=\frac{5\ud{m}-y_{02}}{10\ud{m}}.
+=\frac{5\ud{m}-y_{02}}{10\ud{m}}
 \]
-Si el dispositivo está al nivel del suelo, como supongo en mi planteamiento, \(y_{02}=0\) y
+
+Si se asume que el dispositivo de lanzamiento está al nivel del suelo, entonces se tendría que \(y_{02}=0\) y por tanto el ángulo se podría obtener así:
 \[
 \alpha=\arctan\!\left(\frac{5\ud{m}}{10\ud{m}}\right)
-\approx\boxed{26{,}6^\circ\text{ sobre la horizontal}}.
+\approx\boxed{26.6^\circ\text{ sobre la horizontal}}
 \]
+
+
+% ------- Problema 2
 
 \section*{Problema 2. Movimiento del avión y de los proyectiles}
 
-\subsection*{Tiempo y distancia de liberación}
+\subsection*{Hallar el tiempo y la distancia de liberación de la bomba}
 
-Tomo el objetivo como origen y el eje horizontal positivo hacia la posición inicial del avión. Como el avión se acerca al objetivo, su componente horizontal de velocidad es negativa:
+Se toma el objetivo como origen del sistema de coordenadas, con el eje horizontal positivo hacia la posición inicial del avión, que en este caso se asume que está a la derecha del objetivo. Como el avión se acerca al objetivo, su componente horizontal de velocidad es negativa:
 \[
 v_{x,\text{avión}}
 =-900\ud{km/h}\left(\frac{1000\ud{m}}{1\ud{km}}\right)
 \left(\frac{1\ud{h}}{3600\ud{s}}\right)
-=-250\ud{m/s}.
+=-250\ud{m/s}
 \]
-Al soltar la bomba, esta conserva la velocidad horizontal del avión y su velocidad vertical inicial es cero. Sin rozamiento, su posición vertical es \(y(t)=8400\ud{m}-\tfrac12gt^2\). Al igualarla a cero,
+Al soltar la bomba, esta conserva la velocidad horizontal del avión y su velocidad vertical inicial es cero. Sin rozamiento del aire, su posición vertical está dada por \(y(t)=8400\ud{m}-\tfrac12gt^2\). Al igualarla a cero y despejar el tiempo, se obtiene:
 \[
-t=\sqrt{\frac{2(8400\ud{m})}{9{,}8\ud{m/s^2}}}
-\approx \boxed{41{,}40\ud{s}}.
+t=\sqrt{\frac{2(8400\ud{m})}{9.8\ud{m/s^2}}}
+\approx \boxed{41.40\ud{s}}
 \]
 La bomba y el avión mantienen la misma velocidad horizontal. Si \(d\) es la distancia inicial al objetivo, la bomba llega a \(x=0\) cuando \(d-(250\ud{m/s})t=0\). Por tanto,
 \[
-d=(250\ud{m/s})\sqrt{\frac{2(8400\ud{m})}{9{,}8\ud{m/s^2}}}
-\approx \boxed{10\,351\ud{m}\approx 10{,}35\ud{km}}.
+d=(250\ud{m/s})\sqrt{\frac{2(8400\ud{m})}{9.8\ud{m/s^2}}}
+\approx \boxed{10\,351\ud{m}\approx 10.35\ud{km}}
 \]
-El avión debe liberar la bomba \(41{,}40\ud{s}\) antes de sobrevolar el objetivo.
+El avión debe liberar la bomba \(41.40\ud{s}\) antes de sobrevolar el objetivo y a una distancia horizontal de \(10.35\ud{km}\) del objetivo.
 
 \subsection*{Posibilidad de que un proyectil alcance al avión}
 
-Para comprobarlo, considero el ángulo de \(60^\circ\), que está permitido en el enunciado. Las componentes iniciales de la velocidad del proyectil son
+Para comprobarlo, se parte de que el ángulo máximo de tiro de las defensas antiaéreas es \(60^\circ\), y se considera que las defensas están en el suelo, por lo que $y_{0}=0$. Las componentes iniciales de la velocidad del proyectil son
+
 \[
 v_{0x}=(600\ud{m/s})\cos 60^\circ=300\ud{m/s},
 \qquad
-v_{0y}=(600\ud{m/s})\sin 60^\circ\approx519{,}62\ud{m/s}.
+v_{0y}=(600\ud{m/s})\sin 60^\circ\approx519.62\ud{m/s}
 \]
-En el punto más alto, la componente vertical de la velocidad vale cero. De \(v_y=v_{0y}-gt\) obtengo \(t_{\text{máx}}=v_{0y}/g\approx53{,}02\ud{s}\). Al sustituir este tiempo en la ecuación de posición,
+En el punto más alto, la componente vertical de la velocidad vale cero. De \(v_y=v_{0y}-gt\) se puede despejar el tiempo para saber cuánto tarda el proyectil en llegar a la altura máxima, es decir, \(t_{\text{máx}}=v_{0y}/g\approx53.02\ud{s}\). Al sustituir este tiempo en la ecuación de posición:
 \[
-y_{\text{máx}}=\frac{v_{0y}^2}{2g}
-\approx13\,775{,}51\ud{m}>8400\ud{m}.
+y_{\text{máx}}=y_{0}+v_{0y}t-\frac{1}{2}gt^2\Longrightarrow
+y_{\text{máx}}=v_{0y}t-\frac{1}{2}gt^2
 \]
-Para comprobar el encuentro también hace falta igualar las posiciones horizontales en el mismo instante. Al resolver
-\[
-8400\ud{m}=v_{0y}t-\frac12gt^2,
-\qquad
-t=\frac{v_{0y}\pm\sqrt{v_{0y}^2-2g(8400\ud{m})}}{g},
-\]
-la raíz mayor corresponde al descenso y da \(t\approx86{,}14\ud{s}\). Si \(D\) es la distancia del avión al objetivo en el instante del disparo, la igualdad horizontal exige
-\[
-(300\ud{m/s})t=D-(250\ud{m/s})t
-\quad\Longrightarrow\quad
-D=(550\ud{m/s})t\approx47{,}38\ud{km}.
-\]
-En este caso, ambos coinciden a \(25{,}84\ud{km}\) del objetivo, a \(8400\ud{m}\) de altura. Por tanto, en el modelo del problema, el proyectil sí puede alcanzar al avión, incluso antes de que libere la bomba.
 
+Al reemplazar los valores en la ecuación se obtiene:
+
+\[
+y_{\text{máx}}=(519.62\ud{m/s})53.02\ud{s}-\frac{1}{2}(9.8\ud{m/s^2})(53.02\ud{s})^2 \approx \boxed{13775\ud{m}}
+\]
+
+Es decir, el proyectil disparado por las defensas antiaéreas puede alcanzar alrededor de $13.78\ud{km}$, por lo que sí es posible que alcance a impactar al avión bombardero, pues llega a una altitud mucho mayor que los $8400\ud{m}$ de altura a los que vuela el avión.
+
+
+% ----------- Problema 3
 \section*{Problema 3. Acelerómetro y gravedad en órbita}
 
-\subsection*{Móvil en reposo sobre la mesa}
+\subsection*{Teléfono en reposo sobre la mesa}
 
-En mi prueba, la aplicación mostró una lectura cercana a cero, con fluctuaciones de alrededor de \(\pm0{,}01\ud{m/s^2}\). El móvil está en reposo y su aceleración respecto a la mesa es cero. En el eje vertical, el peso y la fuerza normal se equilibran:
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{telefono_en_reposo.jpeg}
+    \caption{Medición de la aceleración en reposo.}
+    \label{fig:dcl-Aceleración en reposo}
+\end{figure}
+
+En mi prueba, la aplicación mostró una lectura cercana a cero como se aprecia en la gráfica de la Figura~\ref{fig:dcl-Aceleración en reposo}, con fluctuaciones de alrededor de \(\pm0.05\ud{m/s^2}\) que posiblemente se deban a que la mesa tiene cierta inclinación y la cámara de mi teléfono sobresale del chasis, lo que causa un leve vaivén. En este caso, ya que el teléfono estuvo en reposo sobre una mesa, la fuerza normal y el peso se equilibran:
 \[
-N-mg=ma_y=0.
+N-mg=ma_y=0
 \]
-Una lectura cercana a cero es compatible con el modo de aceleración lineal de la aplicación, que resta la contribución de la gravedad. En cambio, un acelerómetro que muestra la aceleración propia registra el efecto del apoyo. En reposo, su magnitud esperada es \(N/m=g=9{,}8\ud{m/s^2}\). Para identificar qué representa mi dato experimental, hace falta verificar el modo o el canal que usé.
 
-\subsection*{Móvil durante la caída libre}
+\subsection*{Teléfono durante la caída libre}
 
-Solté el móvil desde unos \(0{,}50\ud{m}\) sobre una superficie acolchada. En el registro anoté una lectura cercana a \(0g\) durante la caída y un pico cercano a \(8{,}5g\), equivalente a \(83{,}3\ud{m/s^2}\), al hacer contacto y rebotar. Una lectura de \(0g\) durante la caída es compatible con la aceleración propia. El móvil y la masa interna del sensor caen juntos y, mientras no hay contacto con la superficie, la fuerza de apoyo es prácticamente nula. El pico corresponde al contacto. Respecto al suelo, durante la caída el móvil acelera aproximadamente a \(9{,}8\ud{m/s^2}\) hacia abajo.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{telefono_en_caida.jpeg}
+    \caption{Medición de la aceleración al caer.}
+    \label{fig:dcl-Aceleración en caída}
+\end{figure}
 
-\subsection*{Gravedad en la estación espacial}
+Solté el móvil desde unos \(0.5\ud{m}\) sobre una superficie acolchada. En la gráfica de la Figura~\ref{fig:dcl-Aceleración en caída} se pudo ver cómo la aceleración fue cercana a cero los primeros 3 segundos. Al caer, esta llegó a ser de alrededor de \(-9.2\ud{m/s^2}\) y \(-9.6\ud{m/s^2}\). Luego se aprecia en la imagen que la aceleración cambió de dirección, lo que puede deberse al rebote con la superficie acolchada. Mi teléfono tendía a girarse hacia la izquierda al caer debido a la cámara, por lo que es posible que dicho giro afectara las mediciones, pero puede verse cómo tiende a ser un valor cercano al de \(-9.8\ud{m/s^2}\).
 
-Por la ley de gravitación universal, a una distancia \(r\) del centro terrestre, \(g(r)=GM_{\mathrm{T}}/r^2\). En la superficie, \(g_0=GM_{\mathrm{T}}/R^2\). Al dividir ambas expresiones se cancela \(GM_{\mathrm{T}}\). Uso \(R=6{,}371\times10^6\ud{m}\) y \(h=4{,}00\times10^5\ud{m}\):
+\subsection*{Gravedad en la Estación Espacial Internacional}
+
+Por la ley de gravitación universal, a una distancia \(r\) del centro terrestre se tiene que 
 \[
-g_{\mathrm{EEI}}=g_0\left(\frac{R}{R+h}\right)^2
-=(9{,}8\ud{m/s^2})
-\left(\frac{6{,}371\times10^6\ud{m}}
-{6{,}771\times10^6\ud{m}}\right)^2
-\approx\boxed{8{,}68\ud{m/s^2}}.
+g(r)=GM_{\mathrm{T}}/r^2
+\]
+
+En la superficie se puede decir que \(g_{superficie}=GM_{\mathrm{T}}/r^2=9.8\ud{m/s^2}\). Se tiene en cuenta que el radio de la Tierra es \(6.371\times10^6\ud{m}\) (denotado por $r$). La masa de la Tierra es \(5.97\times10^{24}\ud{kg}\) (denotada por $M_{T}$). La Estación Espacial Internacional (EEI) orbita a \(4.0\times10^5\ud{m}\) (denotada por $h$) de la superficie terrestre y que la constante de gravitación universal es 
+\(G=6.673\times10^{-11}\ud{Nm^{2}/kg^{2}}\), entonces:
+\[
+g_{\mathrm{EEI}}=\frac{GM_{T}}{(r+h)^2}=\frac{6.673\times10^{-11}\ud{Nm^{2}/kg^{2}}\cdot
+5.97\times10^{24}\ud{kg}}{(6.371\times10^6\ud{m} + 4.0\times10^5\ud{m})^2}\approx\boxed{8.69\ud{m/s^2}}
 \]
 
 \subsection*{Aceleración que sienten los astronautas}
 
-La gravedad proporciona la aceleración centrípeta de la estación y de los astronautas. Ambos están en caída libre orbital y, mientras los astronautas flotan, casi no reciben fuerzas de apoyo. Por eso sienten una aceleración cercana a \(0\ud{m/s^2}\), aunque su aceleración respecto a un marco centrado en la Tierra es de unos \(8{,}68\ud{m/s^2}\) hacia el centro terrestre.
+La EEI experimenta dos fuerzas, ambas perpendiculares a la superficie terrestre, pero con direcciones opuestas: la fuerza de la atracción gravitacional que va hacia el centro de la Tierra y la fuerza centrífuga que va hacia afuera. Ambas tienen igual magnitud, pero al apuntar en direcciones opuestas se equilibran, por lo que los astronautas flotan y no perciben ninguna fuerza; sin embargo, si tomamos como sistema de referencia un punto sobre la superficie de la Tierra, los astronautas estarían experimentando una aceleración de unos \(8.69\ud{m/s^2}\) hacia el centro terrestre.
+
+
+% --------- Problema 4
 
 \section*{Problema 4. Velocidad mínima en una curva peraltada}
 
-Sea \(r\) el radio horizontal de la trayectoria, \(m\) la masa del vehículo y \(\mu\) el coeficiente de rozamiento estático. El borde exterior del peralte está más alto. En el límite de deslizarse hacia el interior, el rozamiento estático \(f_s\) apunta cuesta arriba y alcanza su máximo, \(f_s=\mu N\).
+Se tiene que \(r\) es el radio horizontal de la trayectoria, \(m\) la masa del vehículo y \(\mu\) el coeficiente de rozamiento estático. El borde exterior del peralte está más alto. En el caso límite, cuando está a punto de deslizarse hacia el interior, el rozamiento estático \(f_s\) apunta cuesta arriba y alcanza su valor máximo, que es \(f_s=\mu N\).
 
 \subsection*{Marco de referencia unido al vehículo}
 
@@ -152,7 +178,7 @@ Sea \(r\) el radio horizontal de la trayectoria, \(m\) la masa del vehículo y \
     % Pavimento y horizontal de referencia
     \draw[thick, gray] (180+\peralte:2.7) -- (\peralte:2.7);
     \draw[dotted, gray] (-2.6,0) -- (2.7,0);
-    \node[below left] at (180+\peralte:2.7) {Interior};
+    \node[below left] at (180+\peralte:2.7) {Centro de la curva};
 
     % Ángulo del peralte
     \draw (0.65,0) arc[start angle=0, end angle=\peralte, radius=0.65];
@@ -172,30 +198,32 @@ Sea \(r\) el radio horizontal de la trayectoria, \(m\) la masa del vehículo y \
         \draw[eje] (0,0) -- (0,0.65) node[above] {$+y$};
     \end{scope}
 \end{tikzpicture}
-\caption{Diagrama de cuerpo libre en el marco unido al vehículo.
+\caption{Diagrama de cuerpo libre. El vehículo es el sistema de referencia.
 La fuerza centrífuga ficticia apunta hacia el exterior de la curva.}
-\label{fig:dcl-vehiculo}
+\label{fig:dcl-Sistema de referencia en vehiculo}
 \end{figure}
 
-Tomo el eje \(x\) horizontal y positivo hacia fuera de la curva y el eje \(y\) vertical y positivo hacia arriba. En este marco giratorio el vehículo está en reposo. Además del peso, la normal y el rozamiento, incluyo la fuerza centrífuga ficticia de magnitud \(mv^2/r\), hacia fuera de la curva. El equilibrio en cada eje da
+Se toma el eje \(x\) horizontal y positivo hacia fuera de la curva y el eje \(y\) vertical y positivo hacia arriba. En este marco de referencia el vehículo está en reposo. Además del peso, la normal y el rozamiento, se debe considerar la fuerza centrífuga ficticia de magnitud \(F_{cf}=mv^2/r\) que apunta hacia fuera de la curva. El equilibrio en cada eje de coordenadas es:
 \[
 \begin{aligned}
-\sum F_y &= N\cos\theta+f_s\sin\theta-mg=0,\\
-\sum F_x &= \frac{mv^2}{r}+f_s\cos\theta-N\sin\theta=0.
+\sum F_y &= N\cos\theta+f_s\sin\theta-mg=0\\
+\sum F_x &= \frac{mv^2}{r}+f_s\cos\theta-N\sin\theta=0
 \end{aligned}
 \]
-En el umbral con rapidez positiva, sustituyo \(f_s=\mu N\) y reordeno:
+Para hallar la velocidad mínima, con rapidez positiva, se sustituye \(f_s=\mu N\) y se reordena:
 \[
 N(\cos\theta+\mu\sin\theta)=mg,\qquad
-N(\sin\theta-\mu\cos\theta)=\frac{mv^2}{r}.
+N(\sin\theta-\mu\cos\theta)=\frac{mv^2}{r}
 \]
-Al dividir la segunda igualdad por la primera se cancelan \(N\) y \(m\). Así obtengo
+Al dividir la segunda igualdad por la primera se cancelan \(N\) y \(m\). Así se obtiene:
 \[
 v^2=gr\frac{\sin\theta-\mu\cos\theta}
-{\cos\theta+\mu\sin\theta}.
+{\cos\theta+\mu\sin\theta}\Longrightarrow
+\boxed{v=\sqrt{gr\frac{\sin\theta-\mu\cos\theta}
+{\cos\theta+\mu\sin\theta}}}
 \]
 
-\subsection*{Marco fijo con origen en el centro de la curva}
+\subsection*{Marco de referencia fijo con origen en el centro de la curva}
 
 \begin{figure}[htbp]
 \centering
@@ -211,7 +239,7 @@ v^2=gr\frac{\sin\theta-\mu\cos\theta}
     % Pavimento y horizontal de referencia
     \draw[thick, gray] (180+\peralte:2.7) -- (\peralte:2.7);
     \draw[dotted, gray] (-2.7,0) -- (2.6,0);
-    \node[below left] at (180+\peralte:2.7) {Interior};
+    \node[below left] at (180+\peralte:2.7) {Centro de la curva};
 
     % Ángulo del peralte
     \draw (0.65,0) arc[start angle=0, end angle=\peralte, radius=0.65];
@@ -229,37 +257,48 @@ v^2=gr\frac{\sin\theta-\mu\cos\theta}
 
     % Ejes del marco fijo
     \begin{scope}[shift={(-2.0,1.4)}]
-        \draw[eje] (0,0) -- (-0.65,0) node[left] {$+r$};
+        \draw[eje] (0,0) -- (-0.65,0) node[left] {$+x$};
         \draw[eje] (0,0) -- (0,0.65) node[above] {$+y$};
     \end{scope}
 \end{tikzpicture}
-\caption{Diagrama de cuerpo libre en el marco fijo con origen en el
+\caption{Diagrama de cuerpo libre. Marco de referencia con origen en el
 centro de la curva. La aceleración centrípeta es horizontal y apunta
 hacia el centro.}
-\label{fig:dcl-centro}
+\label{fig:dcl-Sistema de referencia en centro de la curva}
 \end{figure}
 
-Elijo el sentido radial positivo hacia el centro y el sentido vertical positivo hacia arriba. En este marco fijo al suelo actúan las tres fuerzas reales. La aceleración radial es \(v^2/r\) y la vertical es cero. La segunda ley de Newton da
+Para facilitar las operaciones, se elige el eje $x$ positivo hacia el centro de la curva y el sentido vertical positivo hacia arriba. En este marco fijo al suelo actúan las tres fuerzas reales. La aceleración centrípeta es \(v^2/r\). La segunda ley de Newton da
 \[
 \begin{aligned}
-\sum F_y &= N\cos\theta+f_s\sin\theta-mg=0,\\
-\sum F_r &= N\sin\theta-f_s\cos\theta=m\frac{v^2}{r}.
+\sum F_y &= N\cos\theta+f_s\sin\theta-mg=0\\
+\sum F_x &= N\sin\theta-f_s\cos\theta=m\frac{v^2}{r}
 \end{aligned}
 \]
-Al sustituir \(f_s=\mu N\) resultan las mismas dos igualdades del marco del vehículo. Al dividir la ecuación radial por la vertical ya reordenada, se obtiene la misma expresión para \(v^2\).
 
-\subsection*{Comparación y caso en reposo}
-
-A \(v=0\), la componente del peso cuesta abajo es \(mg\sin\theta\) y el rozamiento estático máximo vale \(\mu mg\cos\theta\). Si \(\tan\theta\leq\mu\), el rozamiento basta para evitar el deslizamiento en reposo. Si \(\tan\theta>\mu\), el límite requiere una rapidez positiva y se toma la raíz positiva del resultado obtenido. En ambos marcos,
+Al sustituir \(f_s=\mu N\) resultan las mismas dos igualdades que en el marco del vehículo. Además, al dividir la segunda ecuación por la primera, se obtiene la misma expresión para \(v^2\):
 \[
-\boxed{
-v_{\min}=
-\begin{cases}
-0, & \tan\theta\leq\mu,\\[4pt]
-\displaystyle\sqrt{gr\frac{\sin\theta-\mu\cos\theta}
-{\cos\theta+\mu\sin\theta}}, & \tan\theta>\mu.
-\end{cases}}
+N(\cos\theta+\mu\sin\theta)=mg,\qquad
+N(\sin\theta-\mu\cos\theta)=\frac{mv^2}{r}
 \]
-El cociente es adimensional y \(gr\) tiene unidades de \(\mathrm{m^2/s^2}\), así que la rapidez queda en \(\mathrm{m/s}\) si \(r\) se expresa en metros.
+\[
+v^2=gr\frac{\sin\theta-\mu\cos\theta}
+{\cos\theta+\mu\sin\theta}\Longrightarrow
+\boxed{v=\sqrt{gr\frac{\sin\theta-\mu\cos\theta}
+{\cos\theta+\mu\sin\theta}}}
+\]
+
+% \subsection*{Comparación y caso en reposo}
+
+% A \(v=0\), la componente del peso cuesta abajo es \(mg\sin\theta\) y el rozamiento estático máximo vale \(\mu mg\cos\theta\). Si \(\tan\theta\leq\mu\), el rozamiento basta para evitar el deslizamiento en reposo. Si \(\tan\theta>\mu\), el límite requiere una rapidez positiva y se toma la raíz positiva del resultado obtenido. En ambos marcos,
+% \[
+% \boxed{
+% v_{\min}=
+% \begin{cases}
+% 0, & \tan\theta\leq\mu,\\[4pt]
+% \displaystyle\sqrt{gr\frac{\sin\theta-\mu\cos\theta}
+% {\cos\theta+\mu\sin\theta}}, & \tan\theta>\mu.
+% \end{cases}}
+% \]
+% El cociente es adimensional y \(gr\) tiene unidades de \(\mathrm{m^2/s^2}\), así que la rapidez queda en \(\mathrm{m/s}\) si \(r\) se expresa en metros.
 
 \end{document}
