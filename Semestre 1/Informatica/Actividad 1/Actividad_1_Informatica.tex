@@ -1,0 +1,174 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage[scaled=0.9]{inconsolata} % monoespaciada con llaves, _ y comillas rectas
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage{parskip}     % separa párrafos sin sangría
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{xcolor}
+\newcommand{\jsonurl}[1]{\textcolor{blue}{\detokenize{#1}}} % URL azul dentro del JSON
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black, citecolor=black} % enlaces web en azul
+\setminted{fontsize=\footnotesize}
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, frame=single, columns=fullflexible, keepspaces=true, backgroundcolor=\color{gray!8}}
+\title{Actividad 1 -- Informática}
+\author{Daniel Steven Montoya Rojas}
+\date{Diciembre 2026 \\ UNIR}
+\begin{document} % BEGIN DOCUMENT
+\maketitle
+\section{Introducción a la aplicación}
+Para esta actividad decidí realizar una pequeña aplicación con Vibe Coding, utilizando el agente de Claude Code - Sonnet 5.5. El proceso lo documenté en el siguiente enlace:
+
+Video de la actividad:
+
+\href{https://alumnosunir-my.sharepoint.com/:v:/g/personal/daniel_montoya704_comunidadunir_net/IQCNJRyyUs5kS5LcxQSeR1EbAVvosyA_0wDdaS8-VgSyMaM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=biDKDT}{OneDrive - UNIR}
+
+Enlace de GitHub: 
+
+\href{https://github.com/dnewbie25/UNIR/tree/main/Semestre%201/Informatica/Actividad%201}{GitHub - Daniel Montoya}
+
+Mi aplicación consise en una pequeña ventana donde se pueden ingresar palabras claves, las cuales se usan como parámetro de búsqueda para realizar consultas a la API de imágenes de la NASA y obtener un carrusel de tres imágenes. La limitación de tres imágenes se debe a que al ser una API gratuita, se corre el riesgo de ser bloqueados temporalmente si se hacen muchas peticiones al mismo tiempo. Cabe resaltar que la API no está disponible en Español, por lo que todas las consultas deben hacerse en Inglés.
+
+La documentación en Inglés puede encontrarse en \url{https://api.nasa.gov/} \cite{nasa-api}.
+
+La API recibe peticiones GET a la siguiente URL: \texttt{\url{https://images-api.nasa.gov}}
+
+Dicha URL posee 4 endpoints, de los cuales solo usé el primero:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Description} \\
+\midrule
+\texttt{GET /search?q=\{q\}} & Búsqueda por palabra clave \\
+\texttt{GET /asset/\{nasa\_id\}} & Obtener un archivo según el manifest \\
+\texttt{GET /metadata/\{nasa\_id\}} & Obtener archivos según metadata \\
+\texttt{GET /captions/\{nasa\_id\}} & Recuperar la ubicación de los subtítulos de un archivo de vídeo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Me enfoqué solo en la primera opción: \texttt{GET /search?q=\{q\}}.
+
+Este endpoint devuelve un JSON con diferentes listas de imágenes según la palabra clave, por ejemplo si se usa:
+
+\begin{center}
+\texttt{GET \url{https://images-api.nasa.gov/search?q=galaxy}}
+\end{center}
+
+Se obtienen varias listas de colecciones JSON con este formato, donde se da una breve introducción de la galaxia y la fecha de las imágenes. En este caso, de la galaxia de Andrómeda:
+
+\begin{minted}[frame=single, linenos=true, tabsize=2, breaklines, escapeinside=||]{text}
+{
+  "collection": {
+    "version": "1.1",
+    "href": "|\jsonurl{http://images-api.nasa.gov/search?q=galaxy}|",
+    "items": [
+      {
+        "href": "|\jsonurl{https://images-assets.nasa.gov/image/PIA04921/collection.json}|",
+        "data": [
+          {
+            "center": "JPL",
+            "date_created": "2003-12-10T22:41:32Z",
+            "description": "This image is from NASA Galaxy Evolution Explorer is an observation of the large galaxy in Andromeda, Messier 31. The Andromeda galaxy is the most massive in the local group of galaxies that includes our Milky Way.",
+            "description_508": "This image is from NASA Galaxy Evolution Explorer is an observation of the large galaxy in Andromeda, Messier 31. The Andromeda galaxy is the most massive in the local group of galaxies that includes our Milky Way.",
+            "keywords": [
+              "Galaxy Evolution Explorer GALEX"
+            ],
+            "media_type": "image",
+            "nasa_id": "PIA04921",
+            "secondary_creator": "NASA/JPL/California Institute of Technology",
+            "title": "Andromeda Galaxy"
+          }
+        ],
+        "links": [
+          {
+            "href": "|\jsonurl{https://images-assets.nasa.gov/image/PIA04921/PIA04921~medium.jpg}|",
+            "rel": "alternate",
+            "render": "image",
+            "width": 1280,
+            "size": 193000,
+            "height": 1280
+          },
+          {
+            "href": "|\jsonurl{https://images-assets.nasa.gov/image/PIA04921/PIA04921~small.jpg}|",
+            "rel": "alternate",
+            "render": "image",
+            "width": 640,
+            "size": 50000,
+            "height": 640
+          },
+          {
+            "href": "|\jsonurl{https://images-assets.nasa.gov/image/PIA04921/PIA04921~thumb.jpg}|",
+            "rel": "preview",
+            "render": "image",
+            "width": 640,
+            "size": 50000,
+            "height": 640
+          },
+          {
+            "href": "|\jsonurl{https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg}|",
+            "rel": "alternate",
+            "render": "image",
+            "width": 1920,
+            "size": 415000,
+            "height": 1920
+          },
+          {
+            "href": "|\jsonurl{https://images-assets.nasa.gov/image/PIA04921/PIA04921~orig.jpg}|",
+            "rel": "canonical",
+            "render": "image",
+            "height": 6200,
+            "width": 6200,
+            "size": 4099999
+          }
+        ]
+      }
+    ]
+  }
+}
+\end{minted}
+
+La aplicación se puede ejecutar descargando los archivos del repositorio de GitHub en esta ruta: 
+
+\url{https://github.com/dnewbie25/UNIR/tree/main/Semestre%201/Informatica/Actividad%201}
+
+Una vez descargados, se puede ejecutar directamente usando este comando desde el directorio donde se descargaron:
+
+\begin{center}
+\texttt{go run .}
+\end{center}
+
+Otra alternativa es correr el ejecutable adjunto llamado \textit{galaxias.exe}
+
+\section{Capturas de pantalla de la aplicación}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{andromeda.png}
+    \caption{Imagen de la galaxia de Andrómeda en la aplicación}
+    \label{fig:Galaxia de Andrómeda en la aplicación}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{crab.png}
+    \caption{Imagen de la nébula del Cangrejo en la aplicación.}
+    \label{fig:Nébula del Cangrejo en la aplicación}
+\end{figure}
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{nasa-api}
+NASA. \textit{NASA Open APIs}. Documentación de la API de la NASA, incluida la biblioteca de imágenes y videos. Disponible en: \url{https://api.nasa.gov/}
+
+\end{thebibliography}
+
+\end{document}
