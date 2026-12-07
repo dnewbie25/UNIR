@@ -63,3 +63,10 @@
 *.auxlock
 _minted*/
 *.pyg
+
+# Programming
+!*.go 
+!*.md
+!*.mod
+!*.sum
+!*.exe
