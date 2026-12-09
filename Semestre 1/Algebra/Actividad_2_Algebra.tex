@@ -1,0 +1,656 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{matrix,calc,babel}
+% sarrus = largo y posicion
+%   largo:    positivo = línea más corta, negativo = más larga
+%   posicion: positivo = mueve la línea hacia abajo, negativo = hacia arriba
+\usepackage{parskip}     % separa párrafos sin sangría
+\title{Actividad 2: Ejercicios de espacios vectoriales}
+\author{Daniel Steven Montoya Rojas}
+\date{Diciembre 2026 \\ UNIR}
+
+\begin{document} % BEGIN DOCUMENT
+\maketitle
+
+\section{Ejercicio 1}
+\textit{Dadas las bases} $\mathcal{B}_1=\{(1,2,0),(1,0,0),(0,1,2)\}$ \textit{y} $\mathcal{B}_2=\{(1,0,1),(0,1,1),(0,0,2)\}$\textit{, se pide:}
+
+\textit{A) Encontrar la matriz de cambio de base de} $\mathcal{B}_1$ \textit{a} $\mathcal{B}_2$.
+
+\textit{B) ¿Cuáles son las coordenadas del vector} $\mathbf{v}=(2,1,1)$\textit{, expresado en} $\mathcal{B}_1$\textit{, en la base} $\mathcal{B}_2$\textit{?}
+
+\textbf{Solución A:}
+\begin{enumerate}
+  \item Para $\mathcal{B}_2$ se puede decir que un vector genérico en $\mathbb{R}^3$ (escrito en base $\mathcal{B}_2$) está dado por:
+  \[
+    a(1,0,1)+b(0,1,1)+c(0,0,2)
+  \]
+  Así:
+  \[
+  \begin{cases}
+    a\\
+    b\\
+    a+b+2c
+  \end{cases}
+  \]
+  Si se igualan con $x$, $y$, $z$ queda:
+  \[
+  \begin{cases}
+    a=x\\
+    b=y\\
+    a+b+2c=z
+  \end{cases}
+  \]
+  Es decir, $a=x$, $b=y$ y $c=\frac{z-a-b}{2}=\frac{z-x-y}{2}$
+
+  \item Se toma el primer vector de $\mathcal{B}_1$, que se llamará $u_1$:
+
+  $u_1=(1,2,0)$
+
+  $a=1$, $b=2$, $c=\frac{0-1-2}{2}=-\frac{3}{2}$
+
+  Por tanto $[u_1]_{\mathcal{B}_2}=\left(1,2,-\frac{3}{2}\right)$
+
+  \item Para $u_2=(1,0,0)$:
+
+  $a=1$, $b=0$, $c=\frac{0-1-0}{2}=-\frac{1}{2}$
+
+  Así $[u_2]_{\mathcal{B}_2}=\left(1,0,-\frac{1}{2}\right)$
+
+  \item Para $u_3=(0,1,2)$:
+
+  $a=0$, $b=1$, $c=\frac{2-0-1}{2}=\frac{1}{2}$
+
+  Y así $[u_3]_{\mathcal{B}_2}=\left(0,1,\frac{1}{2}\right)$
+
+  \item Por tanto, al colocar las coordenadas obtenidas como columnas se obtiene la matriz de cambio de base:
+  \[
+    P_{\mathcal{B}_1\to\mathcal{B}_2}=\begin{pmatrix}
+      1&1&0\\
+      2&0&1\\
+      -\frac{3}{2}&-\frac{1}{2}&\frac{1}{2}
+    \end{pmatrix}
+  \]
+
+  \item Se puede comprobar buscando la matriz inversa de $\mathcal{B}_2$ con sus vectores en columnas:
+  \[
+    B_2=\begin{pmatrix}
+      1&0&0\\
+      0&1&0\\
+      1&1&2
+    \end{pmatrix}
+    \qquad
+    B_2^{-1}=\begin{pmatrix}
+      1&0&0\\
+      0&1&0\\
+      -\frac{1}{2}&-\frac{1}{2}&\frac{1}{2}
+    \end{pmatrix}
+  \]
+  Si se multiplica:
+  \[
+    B_2^{-1}B_1=B_2^{-1}\begin{pmatrix}
+      1&1&0\\
+      2&0&1\\
+      0&0&2
+    \end{pmatrix}=\begin{pmatrix}
+      1&1&0\\
+      2&0&1\\
+      -\frac{3}{2}&-\frac{1}{2}&\frac{1}{2}
+    \end{pmatrix}
+  \]
+\end{enumerate}
+
+\textbf{Solución B:}
+\begin{enumerate}
+  \item Tener $v=(2,1,1)$ expresado en base $\mathcal{B}_1$ significa que $[v]_{\mathcal{B}_1}=(2,1,1)$
+
+  \item Si se toma la matriz $P_{\mathcal{B}_1\to\mathcal{B}_2}$ del punto anterior, se puede hacer la siguiente operación:
+  \[
+    [v]_{\mathcal{B}_2}=P_{\mathcal{B}_1\to\mathcal{B}_2}\cdot[v]_{\mathcal{B}_1}=\begin{pmatrix}
+      1&1&0\\
+      2&0&1\\
+      -\frac{3}{2}&-\frac{1}{2}&\frac{1}{2}
+    \end{pmatrix}\begin{pmatrix}
+      2\\
+      1\\
+      1
+    \end{pmatrix}=\begin{pmatrix}
+      3\\
+      5\\
+      -3
+    \end{pmatrix}
+  \]
+  % NOTA DE REVISIÓN: correcto. Comprobación opcional:
+  % Se puede comprobar que ambos dan el mismo vector: $2(1,2,0)+(1,0,0)+(0,1,2)=(3,5,2)$ y $3(1,0,1)+5(0,1,1)-3(0,0,2)=(3,5,2)$
+
+  Por lo que las coordenadas del vector $v$ en base ${\mathcal{B}_2}$ son $(3,5,-3)$
+\end{enumerate}
+
+\clearpage
+
+\section{Ejercicio 2}
+\textit{A) Sean los vectores en} $\mathbb{R}^4$ \textit{dados por:} $\{(2,2,a,a),(0,-1,0,-1),(b,2,a,-1),(a,a,a,-4)\}$\textit{, ¿qué condición deben verificar} $a$ \textit{y} $b$ \textit{de forma que estos vectores sean linealmente dependientes?}
+
+\textit{B) Dado el vector} $\mathbf{v}=(1,2,3)$\textit{, expresa} $\mathbf{v}$ \textit{como combinación lineal de los vectores} $(1,0,0)$, $(1,1,0)$ \textit{y} $(1,0,-2)$\textit{. ¿Se podría expresar de dos maneras distintas? Justifica la respuesta.}
+
+% NOTA DE REVISIÓN: en la hoja a mano el tercer vector estaba copiado como
+% (b,2a,a,-1); el enunciado dice (b,2,a,-1). En la cuenta sí se usó el 2
+% (por eso sale el 3 tras C2-C4), así que el resultado no cambia. Ya quedó
+% corregido en la matriz A y en el paso C2-C4 (donde ponía 2a+1).
+
+\textbf{Solución A:}
+\begin{enumerate}
+  \item Si se ubican los vectores como filas de una matriz, se tiene:
+  \[
+    A=\begin{pmatrix}
+      2&2&a&a\\
+      0&-1&0&-1\\
+      b&2&a&-1\\
+      a&a&a&-4
+    \end{pmatrix}
+  \]
+
+  \item Una manera de calcular si son linealmente independientes es hallar el determinante: son linealmente independientes si y sólo si $\det(A)\neq0$.
+  \[
+    \det(A)=\det\begin{pmatrix}
+      2&2&a&a\\
+      0&-1&0&-1\\
+      b&2&a&-1\\
+      a&a&a&-4
+    \end{pmatrix}
+  \]
+
+  \item Se hace reducción por Gauss-Jordan mediante columnas y se obtiene ($C_2-C_4\to$ reemplaza $C_2$):
+  \[
+    \det\begin{pmatrix}
+      2&2-a&a&a\\
+      0&0&0&-1\\
+      b&3&a&-1\\
+      a&a+4&a&-4
+    \end{pmatrix}
+  \]
+
+  \item Como ahora la fila 2 tiene sólo un elemento no nulo, se puede buscar el determinante desarrollando por la fila 2. Dicho elemento no nulo está en la posición $(2,4)$. Así, $(-1)^{2+4}=1$, y como el elemento es $-1$:
+  \[
+    \det(A)=-\det\begin{pmatrix}
+      2&2-a&a\\
+      b&3&a\\
+      a&a+4&a
+    \end{pmatrix}
+  \]
+
+  \item Se saca factor común $a$ de la columna 3, $C_3$:
+  \[
+    \det(A)=-a\cdot\det\begin{pmatrix}
+      2&2-a&1\\
+      b&3&1\\
+      a&a+4&1
+    \end{pmatrix}
+  \]
+
+  \item Si se opera $F_2-F_1\to F_2$:
+  \[
+    -a\cdot\det\begin{pmatrix}
+      2&2-a&1\\
+      b-2&1+a&0\\
+      a&a+4&1
+    \end{pmatrix}
+  \]
+  Y luego $F_3-F_1\to F_3$:
+  \[
+    -a\cdot\det\begin{pmatrix}
+      2&2-a&1\\
+      b-2&1+a&0\\
+      a-2&2a+2&0
+    \end{pmatrix}
+  \]
+
+  \item Se desarrolla el determinante por la tercera columna, en la posición $(1,3)$, que es $(-1)^{1+3}=+1$. Así:
+  \[
+    -a\cdot\begin{vmatrix}
+      b-2&1+a\\
+      a-2&2a+2
+    \end{vmatrix}=-a\left[(b-2)(2a+2)-(a-2)(1+a)\right]
+  \]
+  \begin{align*}
+    \det(A)&=-a\left[2(b-2)(a+1)-(a-2)(1+a)\right]\\
+    &=-a(a+1)\left[2(b-2)-(a-2)\right]\\
+    &=-a(a+1)\left[2b-4-a+2\right]\\
+    &=-a(a+1)(2b-a-2)\\
+    &=a(a+1)(a+2-2b)
+  \end{align*}
+
+  \item Se busca para qué valores $\det(A)=0$ y se obtiene que esto ocurre cuando:
+
+  $a=0$, $a=-1$, $a=2b-2$
+
+  Y así $b=\frac{a+2}{2}$
+
+  Es decir, se debe cumplir que $a=0$, o $a=-1$, o que $b=\frac{a+2}{2}$ para que $\det(A)=0$ y por tanto sean linealmente dependientes.
+\end{enumerate}
+
+\textbf{Solución B:}
+\begin{enumerate}
+  \item Se ubican los 3 vectores en una matriz y se hace reducción de Gauss-Jordan:
+  \[
+    \begin{pmatrix}
+      1&0&0\\
+      1&1&0\\
+      1&0&-2
+    \end{pmatrix}
+    \xrightarrow{E_1:\ F_3-F_1\to F_3}
+    \begin{pmatrix}
+      1&0&0\\
+      1&1&0\\
+      0&0&-2
+    \end{pmatrix}
+    \xrightarrow{E_2:\ -\frac{1}{2}F_3}
+    \begin{pmatrix}
+      1&0&0\\
+      1&1&0\\
+      0&0&1
+    \end{pmatrix}
+    \xrightarrow{E_3:\ F_2-F_1\to F_2}
+    \begin{pmatrix}
+      1&0&0\\
+      0&1&0\\
+      0&0&1
+    \end{pmatrix}
+  \]
+  No hay ninguna fila nula, por tanto el rango es 3. El rango $=$ número de vectores, por tanto son linealmente independientes.
+
+  \item Si se escriben:
+  \[
+    a(1,0,0)+b(1,1,0)+c(1,0,-2)=(1,2,3)
+  \]
+  \[
+  \begin{cases}
+    a+b+c\\
+    b\\
+    -2c
+  \end{cases}
+  \]
+  \[
+    (a+b+c,\ b,\ -2c)=(1,2,3)
+  \]
+  \[
+  \begin{cases}
+    a+b+c=1\\
+    b=2\\
+    -2c=3 \ \Rightarrow\ c=-\frac{3}{2}
+  \end{cases}
+  \]
+  \[
+    a+2-\frac{3}{2}=1 \ \Rightarrow\ a=1+\frac{3}{2}-2=\frac{1}{2}
+  \]
+
+  \item Así entonces, el vector $(1,2,3)=v$ está dado por:
+  \[
+    \frac{1}{2}(1,0,0)+2(1,1,0)-\frac{3}{2}(1,0,-2)=(1,2,3)
+  \]
+
+  \item Si se busca el determinante se obtiene que:
+  \[
+    \det\begin{pmatrix}
+      1&0&0\\
+      1&1&0\\
+      1&0&-2
+    \end{pmatrix}=-2\neq0
+  \]
+  Por tanto, por rango y por determinante se concluye que son vectores linealmente independientes y el sistema tiene solución única, por tanto $v=(1,2,3)$ no se puede expresar de manera distinta.
+  % NOTA DE REVISIÓN: correcto. Frase opcional para reforzar la justificación:
+  % Como son 3 vectores linealmente independientes en $\mathbb{R}^3$, forman una base, y las coordenadas de un vector en una base son únicas.
+\end{enumerate}
+
+\clearpage
+
+\section{Ejercicio 3}
+\textit{A) Demuestra que el conjunto} $S=\{(x,y,z,t)\in\mathbb{R}^4 \mid 2x+2y-t=0,\ y=0\}$ \textit{es un subespacio vectorial de} $\mathbb{R}^4$\textit{. Calcula su dimensión y una base.}
+
+\textit{B) Sea el subespacio vectorial} $T=\langle(1,2,3,4),(0,1,0,0),(1,0,2,0)\rangle$\textit{, calcula su dimensión y una base.}
+
+\textit{C) Obtén la dimensión y una base de los subespacios} $S\cap T$ \textit{y} $S+T$\textit{.}
+
+\textbf{Solución A:}
+\begin{enumerate}
+  \item Se busca el vector nulo $(0,0,0,0)$, por tanto:
+
+  $2x+2y-t=0 \ \Rightarrow\ 2\cdot0+2\cdot0-0=0$
+
+  Y $y=0$
+
+  Sí se cumple el requisito de que el vector nulo pertenezca a $S$.
+
+  \item Para la suma se tienen $u=(u_1,u_2,u_3,u_4)$ y $v=(v_1,v_2,v_3,v_4)$:
+  \[
+    (u+v)=(u_1+v_1,\ u_2+v_2,\ u_3+v_3,\ u_4+v_4)
+  \]
+  Por lo que:
+  \[
+    2(u_1+v_1)+2(u_2+v_2)-(u_4+v_4)=0
+  \]
+  \[
+    2u_1+2v_1+2u_2+2v_2-u_4-v_4=0
+  \]
+  \[
+    \underbrace{2u_1+2u_2-u_4}_{0}+\underbrace{2v_1+2v_2-v_4}_{0}=0
+  \]
+  Y $u_2+v_2=0+0=0$
+
+  Sí se cumple, por tanto es cerrado para la suma.
+
+  \item Para la cerradura al multiplicar por un escalar, si $u\in S$ y $\alpha\in\mathbb{R}$:
+  \[
+    2(\alpha u_1)+2(\alpha u_2)-\alpha u_4=\alpha(2u_1+2u_2-u_4)=\alpha\cdot0=0
+  \]
+  Y $u_2=0 \ \Rightarrow\ \alpha u_2=\alpha\cdot0=0$.
+
+  Por tanto $S$ sí es subespacio vectorial de $\mathbb{R}^4$.
+
+  \item Se puede resolver de forma paramétrica: $y=0$, $2x+2y-t=0$, así entonces:
+
+  $-t=-2x-2y$
+
+  $t=2x+2y$
+
+  $t=2x+2\cdot0=2x$
+
+  Por tanto quedan como variables libres $x$, $z$:
+  \[
+    (x,y,z,t)=(x,0,z,2x)=x(1,0,0,2)+z(0,0,1,0)
+  \]
+  con $x,z\in\mathbb{R}$
+
+  \item Para la base y la dimensión se tienen los vectores $(1,0,0,2)$ y $(0,0,1,0)$, y son linealmente independientes ya que no son proporcionales. Por tanto se tiene la base:
+  \[
+    \mathcal{B}_S=\{(1,0,0,2),(0,0,1,0)\}
+  \]
+  Y la dimensión es $\dim(S)=2$
+\end{enumerate}
+
+\textbf{Solución B:}
+\begin{enumerate}
+  \item Se crea una matriz escalonada:
+  \[
+    \begin{pmatrix}
+      1&2&3&4\\
+      0&1&0&0\\
+      1&0&2&0
+    \end{pmatrix}
+    \xrightarrow{F_3-F_1\to F_3}
+    \begin{pmatrix}
+      1&2&3&4\\
+      0&1&0&0\\
+      0&-2&-1&-4
+    \end{pmatrix}
+    \xrightarrow{F_3+2F_2\to F_3}
+    \begin{pmatrix}
+      1&2&3&4\\
+      0&1&0&0\\
+      0&0&-1&-4
+    \end{pmatrix}
+  \]
+
+  \item Ya que hay 3 filas no nulas, tiene rango 3. Como ninguna fila se anula, los 3 vectores son linealmente independientes y por tanto la base es:
+  \[
+    \mathcal{B}_T=\{(1,2,3,4),(0,1,0,0),(1,0,2,0)\}
+  \]
+  Y su dimensión $\dim(T)=3$
+\end{enumerate}
+
+\textbf{Solución C:}
+\begin{enumerate}
+  \item Se puede aplicar la fórmula de Grassmann:
+  \[
+    \dim(S+T)=\dim(S)+\dim(T)-\dim(S\cap T)
+  \]
+
+  \item Para resolverlo se puede tomar un vector genérico $v\in T$:
+  \[
+    v=a(1,2,3,4)+b(0,1,0,0)+c(1,0,2,0)
+  \]
+  \[
+    v=(a+c,\ 2a+b,\ 3a+2c,\ 4a)
+  \]
+
+  \item Si se aplican las ecuaciones de $S$ se tiene entonces que:
+
+  $2x+2y-t=0 \ \rightarrow\ 2(a+c)+2(2a+b)-4a=0$
+
+  $y=0 \ \rightarrow\ 2a+b=0 \ \rightarrow\ b=-2a$
+
+  \item Con esto se llega a que:
+  \[
+    2(a+c)+2\underbrace{(2a+b)}_{0}-4a=0
+  \]
+  \[
+    2a+2c-4a=0
+  \]
+  \[
+    2c-2a=0
+  \]
+  \[
+    2c=2a
+  \]
+  \[
+    c=a
+  \]
+
+  \item Se reemplaza $b=-2a$ y $c=a$ en $v$:
+  \[
+    v=(2a,0,5a,4a)=a(2,0,5,4)
+  \]
+  Así la base queda:
+  \[
+    \mathcal{B}_{S\cap T}=\{(2,0,5,4)\}
+  \]
+  Y $\dim(S\cap T)=1$
+
+  \item Ahora usando la ecuación de Grassmann se obtiene la dimensión $\dim(S+T)$:
+  \[
+    \dim(S+T)=\dim(S)+\dim(T)-\dim(S\cap T)=2+3-1=4
+  \]
+  % NOTA DE REVISIÓN: falta justificar por qué sirve la base canónica. Frase sugerida:
+  % Como $S+T\subseteq\mathbb{R}^4$ y $\dim(S+T)=4=\dim(\mathbb{R}^4)$, entonces $S+T=\mathbb{R}^4$, y por eso se puede tomar la base canónica.
+  Por lo que la base $\mathcal{B}_{S+T}$ queda:
+  \[
+    \mathcal{B}_{S+T}=\{(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)\}
+  \]
+\end{enumerate}
+
+\clearpage
+
+\section{Ejercicio 4}
+\textit{Sea la matriz:}
+\[
+  M=\begin{pmatrix}
+    1&-2\\
+    2&-1\\
+    4&1
+  \end{pmatrix}
+\]
+
+\textit{A) Comprueba que} $M$ \textit{tiene columnas ortogonales.}
+
+\textit{B) Construye otra matriz} $N$ \textit{añadiendo el vector} $\mathbf{e}_3=(1,0,0)\in\mathbb{R}^3$ \textit{como última columna de} $M$\textit{. Aplica el proceso de Gram-Schmidt a las columnas de} $N$ \textit{para ortonormalizarlas.}
+
+\textit{C) Forma la matriz} $A$ \textit{con las columnas de} $N$ \textit{ortonormales y comprueba que} $A$ \textit{es una matriz ortogonal (es decir, que} $A^{T}A=I$\textit{).}
+
+\textit{D) Calcula las coordenadas del vector} $(-1,-3,2)$ \textit{en la base de} $\mathbb{R}^3$ \textit{formada por las columnas de} $A$\textit{.}
+
+\textbf{Solución A:}
+\begin{enumerate}
+  \item Dos vectores $u$ y $v$ son ortogonales si $u\cdot v=0$. Se pueden tomar entonces:
+  \[
+    u=\begin{pmatrix}
+      1\\
+      2\\
+      4
+    \end{pmatrix}
+    \quad\text{y}\quad
+    v=\begin{pmatrix}
+      -2\\
+      -1\\
+      1
+    \end{pmatrix}
+  \]
+  \[
+    u\cdot v=\begin{pmatrix}
+      1\\
+      2\\
+      4
+    \end{pmatrix}\cdot\begin{pmatrix}
+      -2\\
+      -1\\
+      1
+    \end{pmatrix}=1(-2)+2(-1)+4(1)=0
+  \]
+  $u$ y $v$ son ortogonales, por tanto las columnas de $M$ son ortogonales.
+\end{enumerate}
+
+\textbf{Solución B:}
+\begin{enumerate}
+  \item
+  \[
+    N=\begin{pmatrix}
+      1&-2&1\\
+      2&-1&0\\
+      4&1&0
+    \end{pmatrix}
+  \]
+  Se debe primero comprobar si las 3 columnas son linealmente independientes. Para ello se calcula el determinante:
+  \[
+    \det N=1\cdot\det\begin{pmatrix}
+      2&-1\\
+      4&1
+    \end{pmatrix}=1\cdot(2+4)=6
+  \]
+  $\det N=6\neq0$, por tanto son linealmente independientes.
+
+  \item Se busca normalizar $v_1=(1,2,4)$:
+  \[
+    \|v_1\|=\sqrt{1^2+2^2+4^2}=\sqrt{21}
+    \quad\text{y así}\quad
+    w_1=\frac{1}{\sqrt{21}}(1,2,4)
+  \]
+
+  \item Se normaliza $v_2=(-2,-1,1)$:
+  \[
+    \|v_2\|=\sqrt{(-2)^2+(-1)^2+1^2}=\sqrt{6}
+    \quad\text{y}\quad
+    w_2=\frac{1}{\sqrt{6}}(-2,-1,1)
+  \]
+  % NOTA DE REVISIÓN: conviene decir por qué a v2 no se le resta proyección. Frase sugerida:
+  % Como por la solución A $v_2$ ya es ortogonal a $v_1$, su proyección sobre $w_1$ es cero y basta con normalizarlo.
+
+  \item Se ortogonaliza $v_3=(1,0,0)$ usando la proyección:
+  % NOTA DE REVISIÓN: en la hoja decía "Se normaliza v3 usando la proyección";
+  % la proyección lo hace ortogonal, la normalización viene después.
+  \[
+    \langle v_3,w_1\rangle=\frac{1}{\sqrt{21}}
+    \qquad
+    \langle v_3,w_1\rangle w_1=\frac{1}{21}(1,2,4)
+  \]
+  \[
+    \langle v_3,w_2\rangle=\frac{-2}{\sqrt{6}}
+    \qquad
+    \langle v_3,w_2\rangle w_2=\frac{-2}{6}(-2,-1,1)=\left(\frac{2}{3},\frac{1}{3},-\frac{1}{3}\right)
+  \]
+
+  \item Se restan las proyecciones y se obtiene:
+  % NOTA DE REVISIÓN: en la hoja este vector también se llamaba w3 (igual que
+  % el normalizado); aquí se llama w3' para no confundirlos.
+  \[
+    w_3'=(1,0,0)-\frac{1}{21}(1,2,4)-\left(\frac{2}{3},\frac{1}{3},-\frac{1}{3}\right)=\frac{1}{7}(2,-3,1)
+  \]
+
+  \item Ya que el factor $\frac{1}{7}$ no cambia la dirección, se puede normalizar así:
+  \[
+    \|(2,-3,1)\|=\sqrt{2^2+(-3)^2+1^2}=\sqrt{14}
+  \]
+  \[
+    w_3=\frac{1}{\sqrt{14}}(2,-3,1)
+  \]
+
+  \item Así, la base ortonormal es:
+  \[
+    w_1=\frac{1}{\sqrt{21}}(1,2,4),\qquad
+    w_2=\frac{1}{\sqrt{6}}(-2,-1,1),\qquad
+    w_3=\frac{1}{\sqrt{14}}(2,-3,1)
+  \]
+\end{enumerate}
+
+\textbf{Solución C:}
+\begin{enumerate}
+  \item Se puede construir la matriz $A$ ortogonal:
+  \[
+    A=\begin{pmatrix}
+      \frac{1}{\sqrt{21}}&\frac{-2}{\sqrt{6}}&\frac{2}{\sqrt{14}}\\[4pt]
+      \frac{2}{\sqrt{21}}&\frac{-1}{\sqrt{6}}&\frac{-3}{\sqrt{14}}\\[4pt]
+      \frac{4}{\sqrt{21}}&\frac{1}{\sqrt{6}}&\frac{1}{\sqrt{14}}
+    \end{pmatrix}
+  \]
+
+  \item Si se calcula $A^{T}A$ se obtiene:
+  % NOTA DE REVISIÓN: el enunciado dice "comprueba", así que conviene mostrar
+  % de dónde sale la identidad. Párrafo opcional (la entrada (i,j) de A^T A es w_i . w_j):
+  % La entrada $(i,j)$ de $A^TA$ es $w_i\cdot w_j$, así:
+  % $w_1\cdot w_1=\frac{1+4+16}{21}=1$, $w_2\cdot w_2=\frac{4+1+1}{6}=1$, $w_3\cdot w_3=\frac{4+9+1}{14}=1$,
+  % $w_1\cdot w_2=\frac{-2-2+4}{\sqrt{126}}=0$, $w_1\cdot w_3=\frac{2-6+4}{\sqrt{294}}=0$, $w_2\cdot w_3=\frac{-4+3+1}{\sqrt{84}}=0$
+  \[
+    A^{T}\cdot A=
+      \begin{pmatrix}
+      \frac{1}{\sqrt{21}} & \frac{2}{\sqrt{21}} & \frac{4}{\sqrt{21}}\\[4pt]
+      \frac{-2}{\sqrt{6}} & \frac{-1}{\sqrt{6}}& \frac{1}{\sqrt{6}}\\[4pt]
+      \frac{2}{\sqrt{14}} & \frac{-3}{\sqrt{14}}  & \frac{1}{\sqrt{14}}
+    \end{pmatrix}
+    \cdot
+    \begin{pmatrix}
+      \frac{1}{\sqrt{21}}&\frac{-2}{\sqrt{6}}&\frac{2}{\sqrt{14}}\\[4pt]
+      \frac{2}{\sqrt{21}}&\frac{-1}{\sqrt{6}}&\frac{-3}{\sqrt{14}}\\[4pt]
+      \frac{4}{\sqrt{21}}&\frac{1}{\sqrt{6}}&\frac{1}{\sqrt{14}}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      1&0&0\\
+      0&1&0\\
+      0&0&1
+    \end{pmatrix}=I
+  \]
+  Por lo que $A$ es ortogonal y $A^{T}=A^{-1}$
+\end{enumerate}
+
+\textbf{Solución D:}
+\begin{enumerate}
+  \item Se sabe que si $A$ es ortogonal, entonces $A^{T}=A^{-1}$, por lo que si se toma el vector $v=(-1,-3,2)$, las coordenadas de $v$ en la base ortonormal $\{w_1,w_2,w_3\}$ se pueden obtener al multiplicar:
+  % NOTA DE REVISIÓN: en la hoja decía "base ortogonal {v1,v2,v3}"; la base
+  % de las columnas de A es la ortonormal {w1,w2,w3} (ya corregido).
+  \[
+    A^{T}\cdot v=\begin{pmatrix}
+      \frac{1}{\sqrt{21}}&\frac{2}{\sqrt{21}}&\frac{4}{\sqrt{21}}\\[4pt]
+      \frac{-2}{\sqrt{6}}&\frac{-1}{\sqrt{6}}&\frac{1}{\sqrt{6}}\\[4pt]
+      \frac{2}{\sqrt{14}}&\frac{-3}{\sqrt{14}}&\frac{1}{\sqrt{14}}
+    \end{pmatrix}\begin{pmatrix}
+      -1\\
+      -3\\
+      2
+    \end{pmatrix}=\begin{pmatrix}
+      \frac{1}{\sqrt{21}}\\[4pt]
+      \frac{7}{\sqrt{6}}\\[4pt]
+      \frac{9}{\sqrt{14}}
+    \end{pmatrix}
+  \]
+
+  \item Así, las coordenadas del vector $v$ en la base $\mathcal{B}_{A}$ son:
+  \[
+    [v]_{\mathcal{B}_A}=\left(\frac{1}{\sqrt{21}},\ \frac{7}{\sqrt{6}},\ \frac{9}{\sqrt{14}}\right)
+  \]
+\end{enumerate}
+
+\end{document}
